@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoShow | Loja de Carros Seminovos e Premium</title>
+    <meta
+      name="description"
+      content="AutoShow: loja de carros com ofertas em veículos seminovos, financiamento facilitado e atendimento especializado."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="logo">Auto<span>Show</span></a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+          Menu
+        </button>
+        <nav class="nav" id="navMenu">
+          <a href="/">Início</a>
+          <a href="/catalogo">Catálogo</a>
+          <a href="/sobre">Sobre</a>
+          <a href="/contato">Contato</a>
+          <a href="/painel" class="pill-link">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-slider" aria-label="Banner principal">
+        <div class="container">
+          <div class="slider" id="heroSlider">
+            <article class="slide active slide-1">
+              <div class="slide-content">
+                <p class="eyebrow">Estoque selecionado</p>
+                <h1>Seu próximo carro começa aqui.</h1>
+                <p>Condições especiais e veículos com procedência garantida.</p>
+                <a href="/catalogo" class="btn btn-primary">Ver catálogo</a>
+              </div>
+            </article>
+            <article class="slide slide-2">
+              <div class="slide-content">
+                <p class="eyebrow">Destaques da semana</p>
+                <h2>SUVs, sedans e esportivos em promoção.</h2>
+                <p>Negociação rápida, financiamento e avaliação do seu usado.</p>
+                <a href="/catalogo" class="btn btn-primary">Quero comprar</a>
+              </div>
+            </article>
+            <article class="slide slide-3">
+              <div class="slide-content">
+                <p class="eyebrow">Atendimento premium</p>
+                <h2>Equipe pronta para te atender online e presencial.</h2>
+                <p>Agende seu test-drive e receba atendimento consultivo.</p>
+                <a href="/contato" class="btn btn-outline">Agendar visita</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="slider-controls">
+            <button id="prevSlide" aria-label="Slide anterior">◀</button>
+            <div class="slider-dots" id="sliderDots"></div>
+            <button id="nextSlide" aria-label="Próximo slide">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-search-section">
+        <div class="container">
+          <div class="quick-search-card">
+            <h2>Busca rápida</h2>
+            <p class="muted">Encontre por marca, modelo e faixa de preço.</p>
+            <form id="quickSearchForm" class="quick-search-grid">
+              <input type="text" name="marca" placeholder="Marca (ex: Toyota)" />
+              <input type="text" name="modelo" placeholder="Modelo (ex: Corolla)" />
+              <input type="number" name="precoMin" placeholder="Preço mínimo" min="0" />
+              <input type="number" name="precoMax" placeholder="Preço máximo" min="0" />
+              <button class="btn btn-primary" type="submit">Buscar agora</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Destaques</h2>
+            <p>
+              Temos <strong id="availableCount">0</strong> veículos disponíveis
+              agora.
+            </p>
+          </div>
+          <div class="grid cards-grid" id="featuredVehicles">
+            <p class="loading">Carregando veículos em destaque...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-home">
+        <div class="container about-grid">
+          <div>
+            <h2>Sobre a AutoShow</h2>
+            <p>
+              A AutoShow é uma loja de carros especializada em seminovos e
+              premium, com inspeção técnica, histórico transparente e suporte
+              completo no pós-venda.
+            </p>
+            <ul class="clean-list">
+              <li>Garantia em todos os veículos</li>
+              <li>Financiamento com múltiplos bancos</li>
+              <li>Avaliação justa do seu usado</li>
+            </ul>
+          </div>
+          <aside class="cta-box">
+            <h3>Atendimento imediato</h3>
+            <p>Fale com nosso time para receber uma oferta personalizada.</p>
+            <a class="btn btn-primary" href="/contato">Falar com consultor</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section contact-home">
+        <div class="container">
+          <div class="section-header">
+            <h2>Contato</h2>
+            <p>Retornamos em poucos minutos durante horário comercial.</p>
+          </div>
+          <form id="homeContactForm" class="contact-form">
+            <div class="two-col">
+              <label>
+                Nome
+                <input type="text" name="nome" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+            </div>
+            <label>
+              Telefone
+              <input type="text" name="telefone" />
+            </label>
+            <label>
+              Mensagem
+              <textarea name="mensagem" rows="4" required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+            <p id="homeContactFeedback" class="feedback"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="/" class="logo">Auto<span>Show</span></a>
+          <p>Seu showroom digital para compra segura de veículos.</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <p>Telefone: (11) 4002-8922</p>
+          <p>Email: contato@autoshow.com</p>
+          <p>Endereço: Av. Exemplo, 1000 - São Paulo/SP</p>
+        </div>
+        <div>
+          <h4>Links rápidos</h4>
+          <a href="/catalogo">Ver estoque</a>
+          <a href="/sobre">Quem somos</a>
+          <a href="/contato">Fale conosco</a>
+        </div>
+      </div>
+      <p class="copyright">
+        © <span id="year"></span> AutoShow. Todos os direitos reservados.
+      </p>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalhes do Veículo | AutoShow</title>
+    <meta name="description" content="Veja todos os detalhes técnicos e fotos do veículo selecionado na AutoShow." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="logo">Auto<span>Show</span></a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+          Menu
+        </button>
+        <nav class="nav" id="navMenu">
+          <a href="/">Início</a>
+          <a href="/catalogo" class="active">Catálogo</a>
+          <a href="/sobre">Sobre</a>
+          <a href="/contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container" id="vehiclePage">
+        <p class="loading">Carregando detalhes do veículo...</p>
+      </div>
+    </main>
+
+    <footer class="site-footer minimal-footer">
+      <p class="copyright">
+        © <span id="year"></span> AutoShow. Todos os direitos reservados.
+      </p>
+    </footer>
+
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+      <button class="close-modal" id="closeModal" aria-label="Fechar">X</button>
+      <img id="modalImage" alt="Imagem ampliada do veículo" />
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/veiculo.js"></script>
+  </body>
+</html>
