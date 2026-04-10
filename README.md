@@ -1,8 +1,8 @@
-# AutoShow - Projeto Loja de Carros
+# Loja_Carro (AutoShow)
 
 Projeto completo e funcional para loja de carros com:
-- Site público responsivo (home, catálogo, detalhes, sobre, contato)
-- Painel administrativo protegido (login, dashboard e CRUD de veículos)
+- Site publico responsivo (home, catalogo, detalhes, sobre, contato)
+- Painel administrativo protegido (login, dashboard e CRUD de veiculos)
 - API REST em Node.js + Express
 - Banco MySQL com schema e dados de exemplo
 
@@ -48,12 +48,12 @@ Projeto completo e funcional para loja de carros com:
   package.json
 ```
 
-## 2. Pré-requisitos
+## 2. Pre-requisitos
 
 - Node.js 18+ (ou 20+ recomendado)
 - MySQL 8+
 
-## 3. Instalação
+## 3. Instalacao
 
 1. Acesse a pasta do projeto:
 
@@ -61,7 +61,7 @@ Projeto completo e funcional para loja de carros com:
 cd projeto-loja-carros
 ```
 
-2. Instale as dependências:
+2. Instale as dependencias:
 
 ```bash
 npm install
@@ -79,7 +79,7 @@ No Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-4. Ajuste as variáveis de banco no `.env`.
+4. Ajuste as variaveis de banco no `.env`.
 
 ## 4. Banco de dados
 
@@ -103,22 +103,22 @@ Modo desenvolvimento:
 npm run dev
 ```
 
-Modo produção/local simples:
+Modo producao/local simples:
 
 ```bash
 npm start
 ```
 
-Servidor padrão: `http://localhost:3000`
+Servidor padrao: `http://localhost:3000`
 
-## 6. Credenciais padrão do admin
+## 6. Credenciais padrao do admin
 
-Na primeira inicialização, o backend cria automaticamente um admin se a tabela `admins` estiver vazia.
+Na primeira inicializacao, o backend cria automaticamente um admin se a tabela `admins` estiver vazia.
 
-- Email padrão: `admin@autoshow.com`
-- Senha padrão: `admin123`
+- Email padrao: `admin@autoshow.com`
+- Senha padrao: `admin123`
 
-Você pode alterar no `.env`:
+Voce pode alterar no `.env`:
 
 - `ADMIN_DEFAULT_EMAIL`
 - `ADMIN_DEFAULT_PASSWORD`
@@ -126,36 +126,36 @@ Você pode alterar no `.env`:
 
 ## 7. Funcionalidades implementadas
 
-### Área pública
+### Area publica
 
 - Banner/slider na home
-- Busca rápida
-- Contador de veículos disponíveis
-- Catálogo com filtros avançados e ordenação
-- Paginação (12 por página)
-- Página de detalhes com galeria e veículos similares
-- Formulário de contato funcional
-- Página institucional e página de contato com mapa
+- Busca rapida
+- Contador de veiculos disponiveis
+- Catalogo com filtros avancados e ordenacao
+- Paginacao (12 por pagina)
+- Pagina de detalhes com galeria e veiculos similares
+- Formulario de contato funcional
+- Pagina institucional e pagina de contato com mapa
 
 ### Painel administrativo
 
 - Login seguro com `bcrypt`
-- Sessão protegida
-- Recuperação de senha por token local
-- Dashboard com totais e distribuição por combustível
-- CRUD completo de veículos
-- Upload múltiplo de imagens com preview e otimização (`sharp`)
-- Ações rápidas: destacar, marcar vendido, excluir
+- Sessao protegida
+- Recuperacao de senha por token local
+- Dashboard com totais e distribuicao por combustivel
+- CRUD completo de veiculos
+- Upload multiplo de imagens com preview e otimizacao (`sharp`)
+- Acoes rapidas: destacar, marcar vendido, excluir
 
-## 8. Segurança e performance aplicadas
+## 8. Seguranca e performance aplicadas
 
 - SQL Injection: queries parametrizadas (`mysql2`)
-- XSS: sanitização de entradas e escape no frontend
-- CSRF: token obrigatório em operações de escrita
-- Sessões seguras com `express-session`
-- Cabeçalhos de segurança com `helmet`
+- XSS: sanitizacao de entradas e escape no frontend
+- CSRF: token obrigatorio em operacoes de escrita
+- Sessoes seguras com `express-session`
+- Cabecalhos de seguranca com `helmet`
 - Imagens otimizadas para `.webp` no upload
-- `loading="lazy"` em imagens de catálogo
+- `loading="lazy"` em imagens de catalogo
 
 ## 9. Endpoints principais
 
@@ -183,7 +183,7 @@ Backup:
 mysqldump -u root -p loja_carros > backup_loja_carros.sql
 ```
 
-Restauração:
+Restauracao:
 
 ```bash
 mysql -u root -p loja_carros < backup_loja_carros.sql
@@ -191,18 +191,18 @@ mysql -u root -p loja_carros < backup_loja_carros.sql
 
 ## 11. Troubleshooting
 
-- Erro de conexão MySQL:
+- Erro de conexao MySQL:
   - Verifique `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` no `.env`.
-- Erro de CSRF ao enviar formulário:
-  - Recarregue a página para renovar sessão/token.
-- Upload não funciona:
-  - Confira limite de 5MB por arquivo e se os arquivos são imagem.
+- Erro de CSRF ao enviar formulario:
+  - Recarregue a pagina para renovar sessao/token.
+- Upload nao funciona:
+  - Confira limite de 5MB por arquivo e se os arquivos sao imagem.
 - Login falhando:
-  - Confirme se tabela `admins` está vazia na primeira execução para auto-criação do usuário padrão.
+  - Confirme se tabela `admins` esta vazia na primeira execucao para auto-criacao do usuario padrao.
 
-## 12. Próximas melhorias sugeridas
+## 12. Proximas melhorias sugeridas
 
-- Adicionar envio de email real na recuperação de senha
-- Substituir sessão em memória por Redis
+- Adicionar envio de email real na recuperacao de senha
+- Substituir sessao em memoria por Redis
 - Implementar testes automatizados (API + frontend)
-- Integrar CDN para imagens em produção
+- Integrar CDN para imagens em producao
