@@ -101,7 +101,7 @@ app.use("/api/uploads", uploadRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-async function bootstrap() {
+async function bootstrapDatabase() {
   await fs.mkdir(uploadsDir, { recursive: true });
   
   // Try to connect to database, but allow running in dev mode without it
@@ -119,14 +119,25 @@ async function bootstrap() {
     console.warn("âš  MySQL nÃ£o conectou. O site pÃºblico pode abrir, mas painel admin e CRUD exigem banco ativo.");
     console.warn("  Detalhes:", error.code);
   }
+}
 
+async function bootstrap() {
+  await bootstrapDatabase();
   app.listen(port, () => {
     console.log(`Servidor rodando em http://localhost:${port}`);
   });
 }
 
-bootstrap().catch((error) => {
-  console.error("Erro ao iniciar servidor:", error);
-  process.exit(1);
-});
+if (process.env.VERCEL) {
+  bootstrapDatabase().catch((error) => {
+    console.error("Erro ao inicializar banco no ambiente serverless:", error);
+  });
+} else {
+  bootstrap().catch((error) => {
+    console.error("Erro ao iniciar servidor:", error);
+    process.exit(1);
+  });
+}
+
+module.exports = app;
 
