@@ -3,33 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AutoShow | Loja de Carros Seminovos e Premium</title>
+    <title>Atlantic Multimarcas | Seminovos de Qualidade em Aracaju</title>
     <meta
       name="description"
-      content="AutoShow: loja de carros com ofertas em veículos seminovos, financiamento facilitado e atendimento especializado."
+      content="Atlantic Multimarcas: ha mais de 10 anos realizando sonhos sobre rodas com seminovos de qualidade."
     />
     <meta name="robots" content="index, follow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-content">
-        <a href="/" class="logo">Auto<span>Show</span></a>
+        <a href="/" class="logo">
+          <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
+          <span>Atlantic Multimarcas</span>
+        </a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
           Menu
         </button>
         <nav class="nav" id="navMenu">
-          <a href="/">Início</a>
-          <a href="/catalogo">Catálogo</a>
+          <a href="/">Inicio</a>
+          <a href="/catalogo">Catalogo</a>
           <a href="/sobre">Sobre</a>
           <a href="/contato">Contato</a>
-          <a href="/painel" class="pill-link">Admin</a>
+          <a href="/painel" class="pill-link">Painel</a>
         </nav>
       </div>
     </header>
@@ -40,34 +43,54 @@
           <div class="slider" id="heroSlider">
             <article class="slide active slide-1">
               <div class="slide-content">
-                <p class="eyebrow">Estoque selecionado</p>
-                <h1>Seu próximo carro começa aqui.</h1>
-                <p>Condições especiais e veículos com procedência garantida.</p>
-                <a href="/catalogo" class="btn btn-primary">Ver catálogo</a>
+                <p class="eyebrow">Atlantic Multimarcas</p>
+                <h1>Ha mais de 10 anos realizando sonhos sobre rodas.</h1>
+                <p>
+                  Seminovos de qualidade, atendimento transparente e negociacao
+                  segura em Aracaju.
+                </p>
+                <a href="/catalogo" class="btn btn-primary">Ver catalogo</a>
               </div>
             </article>
             <article class="slide slide-2">
               <div class="slide-content">
-                <p class="eyebrow">Destaques da semana</p>
-                <h2>SUVs, sedans e esportivos em promoção.</h2>
-                <p>Negociação rápida, financiamento e avaliação do seu usado.</p>
-                <a href="/catalogo" class="btn btn-primary">Quero comprar</a>
+                <p class="eyebrow">Estoque selecionado</p>
+                <h2>Sedans e SUVs prontos para voce acelerar seu proximo sonho.</h2>
+                <p>Veiculos revisados, procedencia e condicoes especiais.</p>
+                <a href="/catalogo" class="btn btn-primary">Quero meu carro</a>
               </div>
             </article>
             <article class="slide slide-3">
               <div class="slide-content">
                 <p class="eyebrow">Atendimento premium</p>
-                <h2>Equipe pronta para te atender online e presencial.</h2>
-                <p>Agende seu test-drive e receba atendimento consultivo.</p>
+                <h2>Tradicao, confianca e dinamismo em cada negociacao.</h2>
+                <p>Agende sua visita e encontre o seminovo ideal para voce.</p>
                 <a href="/contato" class="btn btn-outline">Agendar visita</a>
               </div>
             </article>
           </div>
 
           <div class="slider-controls">
-            <button id="prevSlide" aria-label="Slide anterior">◀</button>
+            <button id="prevSlide" aria-label="Slide anterior">&lt;</button>
             <div class="slider-dots" id="sliderDots"></div>
-            <button id="nextSlide" aria-label="Próximo slide">▶</button>
+            <button id="nextSlide" aria-label="Proximo slide">&gt;</button>
+          </div>
+
+          <div class="hero-kpis">
+            <ul>
+              <li>
+                <strong>10+ anos</strong>
+                <span class="muted">de historia no mercado automotivo</span>
+              </li>
+              <li>
+                <strong>Seminovos</strong>
+                <span class="muted">de qualidade com inspecao tecnica</span>
+              </li>
+              <li>
+                <strong>Sonhos</strong>
+                <span class="muted">realizados sobre rodas todos os dias</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -75,13 +98,13 @@
       <section class="quick-search-section">
         <div class="container">
           <div class="quick-search-card">
-            <h2>Busca rápida</h2>
-            <p class="muted">Encontre por marca, modelo e faixa de preço.</p>
+            <h2>Busca rapida</h2>
+            <p class="muted">Encontre por marca, modelo e faixa de preco.</p>
             <form id="quickSearchForm" class="quick-search-grid">
               <input type="text" name="marca" placeholder="Marca (ex: Toyota)" />
               <input type="text" name="modelo" placeholder="Modelo (ex: Corolla)" />
-              <input type="number" name="precoMin" placeholder="Preço mínimo" min="0" />
-              <input type="number" name="precoMax" placeholder="Preço máximo" min="0" />
+              <input type="number" name="precoMin" placeholder="Preco minimo" min="0" />
+              <input type="number" name="precoMax" placeholder="Preco maximo" min="0" />
               <button class="btn btn-primary" type="submit">Buscar agora</button>
             </form>
           </div>
@@ -93,12 +116,12 @@
           <div class="section-header">
             <h2>Destaques</h2>
             <p>
-              Temos <strong id="availableCount">0</strong> veículos disponíveis
+              Temos <strong id="availableCount">0</strong> veiculos disponiveis
               agora.
             </p>
           </div>
           <div class="grid cards-grid" id="featuredVehicles">
-            <p class="loading">Carregando veículos em destaque...</p>
+            <p class="loading">Carregando veiculos em destaque...</p>
           </div>
         </div>
       </section>
@@ -106,22 +129,21 @@
       <section class="section about-home">
         <div class="container about-grid">
           <div>
-            <h2>Sobre a AutoShow</h2>
+            <h2>Sobre a Atlantic Multimarcas</h2>
             <p>
-              A AutoShow é uma loja de carros especializada em seminovos e
-              premium, com inspeção técnica, histórico transparente e suporte
-              completo no pós-venda.
+              Ha mais de uma decada, a Atlantic Multimarcas oferece seminovos
+              de qualidade com foco em confianca, transparencia e excelencia.
             </p>
             <ul class="clean-list">
-              <li>Garantia em todos os veículos</li>
-              <li>Financiamento com múltiplos bancos</li>
-              <li>Avaliação justa do seu usado</li>
+              <li>Veiculos revisados e selecionados</li>
+              <li>Atendimento consultivo e profissional</li>
+              <li>Tradicao e credibilidade em Aracaju</li>
             </ul>
           </div>
           <aside class="cta-box">
-            <h3>Atendimento imediato</h3>
-            <p>Fale com nosso time para receber uma oferta personalizada.</p>
-            <a class="btn btn-primary" href="/contato">Falar com consultor</a>
+            <h3>Fale com nosso time</h3>
+            <p>Segunda a Sexta, 08:00-18:00.</p>
+            <a class="btn btn-primary" href="/contato">Chamar no telefone</a>
           </aside>
         </div>
       </section>
@@ -130,7 +152,7 @@
         <div class="container">
           <div class="section-header">
             <h2>Contato</h2>
-            <p>Retornamos em poucos minutos durante horário comercial.</p>
+            <p>Atendimento rapido e personalizado.</p>
           </div>
           <form id="homeContactForm" class="contact-form">
             <div class="two-col">
@@ -161,24 +183,30 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <a href="/" class="logo">Auto<span>Show</span></a>
-          <p>Seu showroom digital para compra segura de veículos.</p>
+          <a href="/" class="logo">
+            <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
+            <span>Atlantic Multimarcas</span>
+          </a>
+          <p>
+            Ha mais de 10 anos realizando sonhos sobre rodas com seminovos de
+            qualidade.
+          </p>
         </div>
         <div>
           <h4>Contato</h4>
-          <p>Telefone: (11) 4002-8922</p>
-          <p>Email: contato@autoshow.com</p>
-          <p>Endereço: Av. Exemplo, 1000 - São Paulo/SP</p>
+          <p>Telefone: (79) 3512-1645</p>
+          <p>Endereco: Av. Hermes Fontes, 728 - Suica, Aracaju - SE, 49050-000</p>
+          <p>Horario: Segunda a Sexta, 08:00-18:00</p>
         </div>
         <div>
-          <h4>Links rápidos</h4>
+          <h4>Links rapidos</h4>
           <a href="/catalogo">Ver estoque</a>
           <a href="/sobre">Quem somos</a>
           <a href="/contato">Fale conosco</a>
         </div>
       </div>
       <p class="copyright">
-        © <span id="year"></span> AutoShow. Todos os direitos reservados.
+        &copy; <span id="year"></span> Atlantic Multimarcas. Todos os direitos reservados.
       </p>
     </footer>
 
@@ -187,3 +215,6 @@
     <script src="/js/home.js"></script>
   </body>
 </html>
+
+
+

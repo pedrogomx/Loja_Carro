@@ -40,7 +40,7 @@
 
   const vehicleId = getVehicleIdFromURL();
   if (!vehicleId) {
-    container.innerHTML = '<p class="loading">ID do veículo inválido.</p>';
+    container.innerHTML = '<p class="loading">ID do veiculo invalido.</p>';
     return;
   }
 
@@ -56,7 +56,7 @@
       <div class="section-header">
         <div>
           <h1>${AppAPI.escapeHtml(vehicle.marca)} ${AppAPI.escapeHtml(vehicle.modelo)}</h1>
-          <p class="muted">${vehicle.ano} • ${vehicle.combustivel} • ${vehicle.cambio}</p>
+          <p class="muted">${vehicle.ano} - ${vehicle.combustivel} - ${vehicle.cambio}</p>
         </div>
         <p class="price">${AppAPI.formatCurrency(vehicle.preco)}</p>
       </div>
@@ -76,28 +76,28 @@
           </div>
 
           <article class="info-card" style="margin-top: 1rem;">
-            <h2>Descrição</h2>
-            <p>${AppAPI.escapeHtml(vehicle.descricao || "Sem descrição cadastrada.")}</p>
+            <h2>Descricao</h2>
+            <p>${AppAPI.escapeHtml(vehicle.descricao || "Sem descricao cadastrada.")}</p>
           </article>
         </section>
 
         <aside>
           <article class="info-card">
-            <h2>Especificações técnicas</h2>
+            <h2>Especificacoes tecnicas</h2>
             <div class="specs">
               <div><span>Marca</span><strong>${AppAPI.escapeHtml(vehicle.marca)}</strong></div>
               <div><span>Modelo</span><strong>${AppAPI.escapeHtml(vehicle.modelo)}</strong></div>
               <div><span>Ano</span><strong>${vehicle.ano}</strong></div>
               <div><span>Quilometragem</span><strong>${Number(vehicle.quilometragem || 0).toLocaleString("pt-BR")} km</strong></div>
-              <div><span>Combustível</span><strong>${AppAPI.escapeHtml(vehicle.combustivel)}</strong></div>
-              <div><span>Câmbio</span><strong>${AppAPI.escapeHtml(vehicle.cambio)}</strong></div>
+              <div><span>Combustivel</span><strong>${AppAPI.escapeHtml(vehicle.combustivel)}</strong></div>
+              <div><span>Cambio</span><strong>${AppAPI.escapeHtml(vehicle.cambio)}</strong></div>
               <div><span>Cor</span><strong>${AppAPI.escapeHtml(vehicle.cor || "-")}</strong></div>
               <div><span>Status</span><strong>${AppAPI.escapeHtml(vehicle.status)}</strong></div>
             </div>
           </article>
 
           <form id="interestForm" class="contact-form" style="margin-top: 1rem;">
-            <h3>Tenho interesse neste veículo</h3>
+            <h3>Tenho interesse neste veiculo</h3>
             <input type="hidden" name="veiculo_id" value="${vehicle.id}" />
             <label>
               Nome
@@ -113,7 +113,7 @@
             </label>
             <label>
               Mensagem
-              <textarea name="mensagem" rows="4" required>Olá, tenho interesse no ${AppAPI.escapeHtml(vehicle.marca)} ${AppAPI.escapeHtml(vehicle.modelo)} (${vehicle.ano}).</textarea>
+              <textarea name="mensagem" rows="4" required>Ola, tenho interesse no ${AppAPI.escapeHtml(vehicle.marca)} ${AppAPI.escapeHtml(vehicle.modelo)} (${vehicle.ano}).</textarea>
             </label>
             <button class="btn btn-primary" type="submit">Enviar interesse</button>
             <p id="interestFeedback" class="feedback"></p>
@@ -123,13 +123,13 @@
 
       <section class="similar-grid">
         <div class="section-header">
-          <h2>Veículos similares</h2>
+          <h2>Veiculos similares</h2>
         </div>
         <div class="grid cards-grid">
           ${
             similar.length > 0
               ? similar.map(AppAPI.vehicleCardTemplate).join("")
-              : '<p class="loading">Nenhum veículo similar encontrado.</p>'
+              : '<p class="loading">Nenhum veiculo similar encontrado.</p>'
           }
         </div>
       </section>

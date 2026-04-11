@@ -13,16 +13,32 @@ function normalizeVehicle(row) {
   if (!row) return null;
 
   let fotos = [];
-  try {
-    fotos = row.fotos ? JSON.parse(row.fotos) : [];
-  } catch (error) {
-    fotos = [];
+  const rawPhotos = row.fotos;
+
+  if (Array.isArray(rawPhotos)) {
+    fotos = rawPhotos;
+  } else if (Buffer.isBuffer(rawPhotos)) {
+    try {
+      const parsed = JSON.parse(rawPhotos.toString("utf8"));
+      fotos = Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      fotos = [];
+    }
+  } else if (typeof rawPhotos === "string" && rawPhotos.trim()) {
+    try {
+      const parsed = JSON.parse(rawPhotos);
+      fotos = Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      fotos = [];
+    }
   }
 
   return {
     ...row,
     destaque: Boolean(row.destaque),
-    fotos: Array.isArray(fotos) ? fotos : []
+    fotos: Array.isArray(fotos)
+      ? fotos.map((item) => String(item || "").trim()).filter(Boolean)
+      : []
   };
 }
 
@@ -117,8 +133,8 @@ async function listVehicles(filters = {}) {
      FROM veiculos
      WHERE ${where.join(" AND ")}
      ORDER BY ${orderBy}
-     LIMIT ? OFFSET ?`,
-    [...params, limit, offset]
+     LIMIT ${limit} OFFSET ${offset}`,
+    params
   );
 
   const availableRows = await query(
@@ -154,13 +170,15 @@ async function incrementViews(id) {
 }
 
 async function findSimilar(vehicle, limit = 4) {
+  const safeLimit = Math.min(16, Math.max(1, Math.trunc(toNumber(limit, 4))));
+
   const rows = await query(
     `SELECT id, marca, modelo, ano, preco, quilometragem, cor, combustivel, cambio, fotos, descricao, destaque, status, data_cadastro, visualizacoes
      FROM veiculos
      WHERE id <> ? AND status = 'disponivel' AND (marca = ? OR combustivel = ?)
      ORDER BY destaque DESC, ano DESC
-     LIMIT ?`,
-    [vehicle.id, vehicle.marca, vehicle.combustivel, limit]
+     LIMIT ${safeLimit}`,
+    [vehicle.id, vehicle.marca, vehicle.combustivel]
   );
 
   return rows.map(normalizeVehicle);

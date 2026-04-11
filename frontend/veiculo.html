@@ -3,26 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Detalhes do Veículo | AutoShow</title>
-    <meta name="description" content="Veja todos os detalhes técnicos e fotos do veículo selecionado na AutoShow." />
+    <title>Detalhes do Veiculo | Atlantic Multimarcas</title>
+    <meta name="description" content="Veja todos os detalhes tecnicos e fotos do veiculo selecionado na Atlantic Multimarcas." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-content">
-        <a href="/" class="logo">Auto<span>Show</span></a>
+        <a href="/" class="logo">
+          <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
+          <span>Atlantic Multimarcas</span>
+        </a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
           Menu
         </button>
         <nav class="nav" id="navMenu">
-          <a href="/">Início</a>
-          <a href="/catalogo" class="active">Catálogo</a>
+          <a href="/">Inicio</a>
+          <a href="/catalogo" class="active">Catalogo</a>
           <a href="/sobre">Sobre</a>
           <a href="/contato">Contato</a>
         </nav>
@@ -31,19 +34,19 @@
 
     <main class="section">
       <div class="container" id="vehiclePage">
-        <p class="loading">Carregando detalhes do veículo...</p>
+        <p class="loading">Carregando detalhes do veiculo...</p>
       </div>
     </main>
 
     <footer class="site-footer minimal-footer">
       <p class="copyright">
-        © <span id="year"></span> AutoShow. Todos os direitos reservados.
+        &copy; <span id="year"></span> Atlantic Multimarcas. Todos os direitos reservados.
       </p>
     </footer>
 
     <div class="image-modal" id="imageModal" aria-hidden="true">
       <button class="close-modal" id="closeModal" aria-label="Fechar">X</button>
-      <img id="modalImage" alt="Imagem ampliada do veículo" />
+      <img id="modalImage" alt="Imagem ampliada do veiculo" />
     </div>
 
     <script src="/js/api.js"></script>
@@ -51,3 +54,6 @@
     <script src="/js/veiculo.js"></script>
   </body>
 </html>
+
+
+

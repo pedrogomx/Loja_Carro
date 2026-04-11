@@ -1,4 +1,4 @@
-const path = require("path");
+﻿const path = require("path");
 const fs = require("fs/promises");
 const express = require("express");
 const session = require("express-session");
@@ -107,7 +107,7 @@ async function bootstrap() {
   // Try to connect to database, but allow running in dev mode without it
   try {
     await query("SELECT 1");
-    console.log("✓ Conectado ao banco de dados MySQL");
+    console.log("âœ“ Conectado ao banco de dados MySQL");
     
     await userModel.ensureDefaultAdmin({
       name: process.env.ADMIN_DEFAULT_NAME || "Administrador AutoShow",
@@ -116,7 +116,7 @@ async function bootstrap() {
       bcrypt
     });
   } catch (error) {
-    console.warn("⚠ MySQL não conectou. Iniciando em modo de desenvolvimento sem banco de dados.");
+    console.warn("âš  MySQL nÃ£o conectou. O site pÃºblico pode abrir, mas painel admin e CRUD exigem banco ativo.");
     console.warn("  Detalhes:", error.code);
   }
 
@@ -129,3 +129,4 @@ bootstrap().catch((error) => {
   console.error("Erro ao iniciar servidor:", error);
   process.exit(1);
 });
+

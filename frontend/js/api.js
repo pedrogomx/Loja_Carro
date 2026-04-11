@@ -30,12 +30,18 @@
       method: "GET",
       credentials: "include"
     });
+    if (!response.ok) {
+      throw new Error("Nao foi possivel obter token CSRF.");
+    }
     const data = await response.json();
+    if (!data.csrfToken) {
+      throw new Error("Resposta de CSRF invalida.");
+    }
     csrfToken = data.csrfToken;
     return csrfToken;
   }
 
-  async function request(url, options = {}) {
+  async function request(url, options = {}, retryOnCsrfError = true) {
     const method = (options.method || "GET").toUpperCase();
     const headers = new Headers(options.headers || {});
     const config = {
@@ -55,7 +61,7 @@
     }
 
     if (method !== "GET" && method !== "HEAD") {
-      const token = await fetchCsrfToken();
+      const token = await fetchCsrfToken(true);
       headers.set("x-csrf-token", token);
     }
 
@@ -65,6 +71,15 @@
 
     if (!response.ok) {
       const message = payload.message || `Erro ${response.status}`;
+
+      const isCsrfError =
+        response.status === 403 && typeof message === "string" && message.toLowerCase().includes("csrf");
+
+      if (isCsrfError && retryOnCsrfError && method !== "GET" && method !== "HEAD") {
+        await fetchCsrfToken(true);
+        return request(url, options, false);
+      }
+
       const error = new Error(message);
       error.response = payload;
       throw error;

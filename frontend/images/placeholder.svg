@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Imagem indisponível">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Imagem indisponivel">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1c1c1c" />
-      <stop offset="100%" stop-color="#3f1119" />
+      <stop offset="0%" stop-color="#121214" />
+      <stop offset="100%" stop-color="#2f3238" />
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)" />
-  <g fill="none" stroke="#b4b4b4" stroke-width="16" opacity="0.7">
+  <g fill="none" stroke="#d9d9dc" stroke-width="16" opacity="0.75">
     <rect x="330" y="250" width="540" height="180" rx="24" />
     <circle cx="430" cy="465" r="48" />
     <circle cx="770" cy="465" r="48" />
   </g>
-  <text x="600" y="210" fill="#f2f2f2" font-size="44" text-anchor="middle" font-family="Arial, sans-serif">AutoShow</text>
-  <text x="600" y="560" fill="#f2f2f2" font-size="28" text-anchor="middle" font-family="Arial, sans-serif">Imagem do veículo indisponível</text>
+  <text x="600" y="210" fill="#f4f4f5" font-size="44" text-anchor="middle" font-family="Arial, sans-serif">Atlantic Multimarcas</text>
+  <text x="600" y="560" fill="#f4f4f5" font-size="28" text-anchor="middle" font-family="Arial, sans-serif">Imagem do veiculo indisponivel</text>
 </svg>

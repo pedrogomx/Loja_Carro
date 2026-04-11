@@ -3,32 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Catálogo | AutoShow</title>
+    <title>Catalogo | Atlantic Multimarcas</title>
     <meta
       name="description"
-      content="Explore o catálogo completo da AutoShow com filtros por marca, preço, ano, combustível e câmbio."
+      content="Explore o catalogo completo da Atlantic Multimarcas com filtros por marca, preco, ano, combustivel e cambio."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-content">
-        <a href="/" class="logo">Auto<span>Show</span></a>
+        <a href="/" class="logo">
+          <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
+          <span>Atlantic Multimarcas</span>
+        </a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
           Menu
         </button>
         <nav class="nav" id="navMenu">
-          <a href="/">Início</a>
-          <a href="/catalogo" class="active">Catálogo</a>
+          <a href="/">Inicio</a>
+          <a href="/catalogo" class="active">Catalogo</a>
           <a href="/sobre">Sobre</a>
           <a href="/contato">Contato</a>
-          <a href="/painel" class="pill-link">Admin</a>
+          <a href="/painel" class="pill-link">Painel</a>
         </nav>
       </div>
     </header>
@@ -36,8 +39,8 @@
     <main class="section">
       <div class="container">
         <div class="section-header">
-          <h1>Catálogo Completo</h1>
-          <p>Filtre, ordene e encontre o carro ideal para você.</p>
+          <h1>Catalogo completo</h1>
+          <p>Filtre, compare e encontre o seminovo ideal para voce.</p>
         </div>
 
         <div class="catalog-layout">
@@ -53,49 +56,49 @@
                 <input type="text" name="modelo" placeholder="Ex: Civic" />
               </label>
               <label>
-                Preço mínimo
+                Preco minimo
                 <input type="number" name="precoMin" min="0" />
               </label>
               <label>
-                Preço máximo
+                Preco maximo
                 <input type="number" name="precoMax" min="0" />
               </label>
               <label>
-                Ano mínimo
+                Ano minimo
                 <input type="number" name="anoMin" min="1950" max="2100" />
               </label>
               <label>
-                Ano máximo
+                Ano maximo
                 <input type="number" name="anoMax" min="1950" max="2100" />
               </label>
               <label>
-                Combustível
+                Combustivel
                 <select name="combustivel">
                   <option value="">Todos</option>
                   <option value="Gasolina">Gasolina</option>
                   <option value="Flex">Flex</option>
                   <option value="Diesel">Diesel</option>
-                  <option value="Elétrico">Elétrico</option>
+                  <option value="Eletrico">Eletrico</option>
                 </select>
               </label>
               <label>
-                Câmbio
+                Cambio
                 <select name="cambio">
                   <option value="">Todos</option>
                   <option value="Manual">Manual</option>
-                  <option value="Automático">Automático</option>
+                  <option value="Automatico">Automatico</option>
                 </select>
               </label>
               <label>
-                Km máxima
+                Km maxima
                 <input type="number" name="kmMax" min="0" />
               </label>
               <label>
                 Ordenar por
                 <select name="ordenar">
                   <option value="recentes">Mais recentes</option>
-                  <option value="preco_menor">Menor preço</option>
-                  <option value="preco_maior">Maior preço</option>
+                  <option value="preco_menor">Menor preco</option>
+                  <option value="preco_maior">Maior preco</option>
                   <option value="menor_km">Menor quilometragem</option>
                 </select>
               </label>
@@ -108,11 +111,11 @@
 
           <section>
             <div class="catalog-header">
-              <strong id="resultsCount">0 veículos encontrados</strong>
+              <strong id="resultsCount">0 veiculos encontrados</strong>
               <span id="catalogStatus" class="muted"></span>
             </div>
             <div class="grid cards-grid" id="catalogGrid">
-              <p class="loading">Carregando catálogo...</p>
+              <p class="loading">Carregando catalogo...</p>
             </div>
             <div class="pagination" id="pagination"></div>
           </section>
@@ -122,7 +125,7 @@
 
     <footer class="site-footer minimal-footer">
       <p class="copyright">
-        © <span id="year"></span> AutoShow. Todos os direitos reservados.
+        &copy; <span id="year"></span> Atlantic Multimarcas. Todos os direitos reservados.
       </p>
     </footer>
 
@@ -131,3 +134,7 @@
     <script src="/js/catalogo.js"></script>
   </body>
 </html>
+
+
+
+

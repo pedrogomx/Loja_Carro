@@ -1,7 +1,7 @@
 const { sanitizeArray, sanitizeText, toNumber } = require("./sanitize");
 
-const ALLOWED_FUELS = ["Gasolina", "Flex", "Diesel", "Elétrico"];
-const ALLOWED_GEARBOX = ["Manual", "Automático"];
+const ALLOWED_FUELS = ["Gasolina", "Flex", "Diesel", "Eletrico"];
+const ALLOWED_GEARBOX = ["Manual", "Automatico"];
 const ALLOWED_STATUS = ["disponivel", "reservado", "vendido"];
 
 function toBoolean(value, fallback = false) {
@@ -51,34 +51,34 @@ function validateVehiclePayload(payload, options = {}) {
   };
 
   if (!partial || payload.marca !== undefined) {
-    if (!data.marca) errors.push("Marca é obrigatória.");
+    if (!data.marca) errors.push("Marca e obrigatoria.");
   }
 
   if (!partial || payload.modelo !== undefined) {
-    if (!data.modelo) errors.push("Modelo é obrigatório.");
+    if (!data.modelo) errors.push("Modelo e obrigatorio.");
   }
 
   if (!partial || payload.ano !== undefined) {
     if (!Number.isInteger(data.ano) || data.ano < 1950 || data.ano > 2100) {
-      errors.push("Ano inválido.");
+      errors.push("Ano invalido.");
     }
   }
 
   if (!partial || payload.preco !== undefined) {
     if (!Number.isFinite(data.preco) || data.preco <= 0) {
-      errors.push("Preço inválido.");
+      errors.push("Preco invalido.");
     }
   }
 
   if (!partial || payload.combustivel !== undefined) {
     if (!ALLOWED_FUELS.includes(data.combustivel)) {
-      errors.push(`Combustível deve ser: ${ALLOWED_FUELS.join(", ")}.`);
+      errors.push(`Combustivel deve ser: ${ALLOWED_FUELS.join(", ")}.`);
     }
   }
 
   if (!partial || payload.cambio !== undefined) {
     if (!ALLOWED_GEARBOX.includes(data.cambio)) {
-      errors.push(`Câmbio deve ser: ${ALLOWED_GEARBOX.join(", ")}.`);
+      errors.push(`Cambio deve ser: ${ALLOWED_GEARBOX.join(", ")}.`);
     }
   }
 
