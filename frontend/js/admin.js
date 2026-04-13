@@ -23,6 +23,7 @@
   const state = {
     vehicles: [],
     selectedFiles: [],
+    selectedPreviewUrls: [],
     editingVehicleId: null,
     editingVehiclePhotos: [],
     filters: {
@@ -56,26 +57,75 @@
 
   function resetVehicleForm() {
     vehicleForm.reset();
+    clearSelectedPreviewUrls();
     state.selectedFiles = [];
+    state.selectedPreviewUrls = [];
     state.editingVehicleId = null;
     state.editingVehiclePhotos = [];
-    imagePreview.innerHTML = "";
-    vehicleFormTitle.textContent = "Adicionar veículo";
+    renderPhotoManager();
+    if (imageUploadInput) imageUploadInput.value = "";
+    vehicleFormTitle.textContent = "Adicionar veiculo";
     setFeedback(vehicleFormFeedback, "");
   }
 
-  function previewSelectedImages() {
-    imagePreview.innerHTML = "";
-    state.selectedFiles.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const image = document.createElement("img");
-        image.src = event.target.result;
-        image.alt = file.name;
-        imagePreview.appendChild(image);
-      };
-      reader.readAsDataURL(file);
+  function clearSelectedPreviewUrls() {
+    state.selectedPreviewUrls.forEach((url) => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch (_) {
+        // ignore revoke errors
+      }
     });
+    state.selectedPreviewUrls = [];
+  }
+
+  function renderPhotoManager() {
+    clearSelectedPreviewUrls();
+
+    const existingPhotos = state.editingVehiclePhotos
+      .map((url, index) =>
+        `
+        <article class="preview-item">
+          <button
+            type="button"
+            class="preview-remove"
+            data-remove-existing-index="${index}"
+            aria-label="Remover foto atual ${index + 1}"
+          >
+            &times;
+          </button>
+          <img src="${AppAPI.escapeHtml(url)}" alt="Foto atual ${index + 1}" loading="lazy" />
+          <p class="preview-caption">Atual</p>
+        </article>
+      `
+      )
+      .join("");
+
+    const newPhotos = state.selectedFiles
+      .map((file, index) => {
+        const objectUrl = URL.createObjectURL(file);
+        state.selectedPreviewUrls.push(objectUrl);
+        return `
+          <article class="preview-item preview-item-new">
+            <button
+              type="button"
+              class="preview-remove"
+              data-remove-selected-index="${index}"
+              aria-label="Remover nova foto ${index + 1}"
+            >
+              &times;
+            </button>
+            <img src="${objectUrl}" alt="${AppAPI.escapeHtml(file.name)}" loading="lazy" />
+            <p class="preview-caption">Nova</p>
+          </article>
+        `;
+      })
+      .join("");
+
+    const hasPhotos = existingPhotos || newPhotos;
+    imagePreview.innerHTML = hasPhotos
+      ? `${existingPhotos}${newPhotos}`
+      : '<p class="preview-empty">Nenhuma foto selecionada no momento.</p>';
   }
 
   async function uploadImages() {
@@ -182,9 +232,12 @@
   function startEditing(vehicle) {
     if (!vehicle) return;
 
+    clearSelectedPreviewUrls();
     state.editingVehicleId = vehicle.id;
     state.editingVehiclePhotos = Array.isArray(vehicle.fotos) ? vehicle.fotos : [];
-    vehicleFormTitle.textContent = `Editar veículo #${vehicle.id}`;
+    state.selectedFiles = [];
+    state.selectedPreviewUrls = [];
+    vehicleFormTitle.textContent = `Editar veiculo #${vehicle.id}`;
 
     vehicleForm.elements.id.value = String(vehicle.id);
     vehicleForm.elements.marca.value = vehicle.marca || "";
@@ -198,9 +251,10 @@
     vehicleForm.elements.status.value = vehicle.status || "disponivel";
     vehicleForm.elements.destaque.checked = Boolean(vehicle.destaque);
     vehicleForm.elements.descricao.value = vehicle.descricao || "";
-    vehicleForm.elements.fotosExtras.value = state.editingVehiclePhotos.join(", ");
-    imagePreview.innerHTML = "";
-    setFeedback(vehicleFormFeedback, "Editando veículo. Salve para confirmar alterações.");
+    vehicleForm.elements.fotosExtras.value = "";
+    renderPhotoManager();
+    if (imageUploadInput) imageUploadInput.value = "";
+    setFeedback(vehicleFormFeedback, "Editando veiculo. Salve para confirmar alteracoes.");
   }
 
   async function handleVehicleAction(action, vehicleId) {
@@ -322,7 +376,30 @@
   if (imageUploadInput) {
     imageUploadInput.addEventListener("change", (event) => {
       state.selectedFiles = Array.from(event.target.files || []);
-      previewSelectedImages();
+      renderPhotoManager();
+    });
+  }
+
+  if (imagePreview) {
+    imagePreview.addEventListener("click", (event) => {
+      const removeExistingBtn = event.target.closest("[data-remove-existing-index]");
+      if (removeExistingBtn) {
+        const index = Number(removeExistingBtn.dataset.removeExistingIndex);
+        if (Number.isInteger(index) && index >= 0) {
+          state.editingVehiclePhotos.splice(index, 1);
+          renderPhotoManager();
+        }
+        return;
+      }
+
+      const removeSelectedBtn = event.target.closest("[data-remove-selected-index]");
+      if (removeSelectedBtn) {
+        const index = Number(removeSelectedBtn.dataset.removeSelectedIndex);
+        if (Number.isInteger(index) && index >= 0) {
+          state.selectedFiles.splice(index, 1);
+          renderPhotoManager();
+        }
+      }
     });
   }
 
@@ -347,6 +424,9 @@
 
       try {
         setFeedback(vehicleFormFeedback, "Processando imagens e salvando...");
+        if (state.selectedFiles.length > 8) {
+          throw new Error("Envie no maximo 8 imagens por vez.");
+        }
         const uploadedUrls = await uploadImages();
         const extraUrls = normalizeCommaUrls(payload.fotosExtras);
 
@@ -363,7 +443,6 @@
         const response = await AppAPI.request(endpoint, { method, body: payload });
         setFeedback(vehicleFormFeedback, response.message, "success");
         resetVehicleForm();
-        imageUploadInput.value = "";
         await Promise.all([loadDashboard(), loadVehicles()]);
       } catch (error) {
         setFeedback(vehicleFormFeedback, error.message, "error");
@@ -391,6 +470,6 @@
       await loadVehicles();
     });
   }
-
+  renderPhotoManager();
   checkSession();
 })();

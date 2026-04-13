@@ -1,59 +1,346 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Detalhes do Veiculo | Atlantic Multimarcas</title>
-    <meta name="description" content="Veja todos os detalhes tecnicos e fotos do veiculo selecionado na Atlantic Multimarcas." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-content">
-        <a href="/" class="logo">
-          <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
-          <span>Atlantic Multimarcas</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Veículo | Atlantic Multimarcas</title>
+  <meta name="description" content="Veja informações completas do veículo na Atlantic Multimarcas." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#080805',
+            card: '#11110d',
+            foreground: '#ffffff',
+            muted: 'rgba(255,255,255,0.64)',
+            border: 'rgba(255,255,255,0.10)',
+            accent: '#d6ff3f'
+          },
+          fontFamily: {
+            sans: ['Figtree', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #080805;
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground">
+  <header class="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3">
+    <div class="max-w-[1440px] mx-auto rounded-full border border-white/10 bg-black/45 backdrop-blur-md">
+      <div class="flex items-center justify-between px-4 md:px-6 py-3">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-accent text-black text-xs font-semibold flex items-center justify-center">AM</div>
+          <div>
+            <p class="text-sm md:text-base font-medium tracking-tight">Atlantic Multimarcas</p>
+            <p class="text-[11px] text-white/55">Seminovos de qualidade</p>
+          </div>
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
-          Menu
-        </button>
-        <nav class="nav" id="navMenu">
-          <a href="/">Inicio</a>
-          <a href="/catalogo" class="active">Catalogo</a>
-          <a href="/sobre">Sobre</a>
-          <a href="/contato">Contato</a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm text-white/80">
+          <a href="/" class="hover:text-white transition-colors">Início</a>
+          <a href="/estoque" class="text-accent">Estoque</a>
+          <a href="/#contato" class="hover:text-white transition-colors">Contato</a>
         </nav>
+
+        <a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-accent text-black px-4 py-2 text-sm font-medium hover:brightness-105 transition">
+          WhatsApp
+        </a>
       </div>
-    </header>
-
-    <main class="section">
-      <div class="container" id="vehiclePage">
-        <p class="loading">Carregando detalhes do veiculo...</p>
-      </div>
-    </main>
-
-    <footer class="site-footer minimal-footer">
-      <p class="copyright">
-        &copy; <span id="year"></span> Atlantic Multimarcas. Todos os direitos reservados.
-      </p>
-    </footer>
-
-    <div class="image-modal" id="imageModal" aria-hidden="true">
-      <button class="close-modal" id="closeModal" aria-label="Fechar">X</button>
-      <img id="modalImage" alt="Imagem ampliada do veiculo" />
     </div>
+  </header>
 
-    <script src="/js/api.js"></script>
-    <script src="/js/main.js"></script>
-    <script src="/js/veiculo.js"></script>
-  </body>
+  <main class="px-4 sm:px-6 md:px-12 pt-28 pb-12 max-w-[1440px] mx-auto">
+    <section id="loadingState" class="grid md:grid-cols-2 gap-6">
+      <div class="h-[420px] rounded-[2rem] bg-white/5 animate-pulse"></div>
+      <div class="h-[420px] rounded-[2rem] bg-white/5 animate-pulse"></div>
+    </section>
+
+    <section id="errorState" class="hidden glass rounded-3xl p-6 text-center">
+      <p id="errorText" class="text-white/85">Não foi possível carregar os detalhes deste veículo.</p>
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <a href="/estoque" class="rounded-full border border-white/15 px-5 py-2 hover:bg-white/10 transition">Voltar ao estoque</a>
+        <button id="retryBtn" class="rounded-full bg-accent text-black px-5 py-2 font-medium hover:brightness-105 transition">Tentar novamente</button>
+      </div>
+    </section>
+
+    <section id="contentState" class="hidden">
+      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-6 md:gap-8">
+        <article class="rounded-[2rem] border border-white/10 bg-card overflow-hidden">
+          <div id="heroImageWrap" class="relative h-[360px] sm:h-[460px] bg-black/35">
+            <img id="heroImage" src="" alt="Veículo" class="w-full h-full object-cover object-center" />
+          </div>
+          <div id="thumbs" class="p-4 border-t border-white/10 grid grid-cols-3 sm:grid-cols-5 gap-3"></div>
+        </article>
+
+        <aside class="rounded-[2rem] border border-white/10 bg-card p-5 md:p-6 h-fit">
+          <p id="vehicleBrand" class="text-xs uppercase tracking-[0.16em] text-white/50">Marca</p>
+          <h1 id="vehicleTitle" class="mt-2 text-3xl md:text-4xl font-medium tracking-tight">Modelo</h1>
+          <p id="vehiclePrice" class="mt-4 text-3xl text-accent font-medium">R$ 0,00</p>
+
+          <div class="mt-4">
+            <span id="vehicleStatus" class="inline-flex rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs uppercase tracking-[0.14em] text-accent">Disponível</span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+            <div class="glass rounded-2xl p-3">
+              <p class="text-white/50">Ano</p>
+              <p id="specAno" class="mt-1 text-white/90">-</p>
+            </div>
+            <div class="glass rounded-2xl p-3">
+              <p class="text-white/50">KM</p>
+              <p id="specKm" class="mt-1 text-white/90">-</p>
+            </div>
+            <div class="glass rounded-2xl p-3">
+              <p class="text-white/50">Combustível</p>
+              <p id="specCombustivel" class="mt-1 text-white/90">-</p>
+            </div>
+            <div class="glass rounded-2xl p-3">
+              <p class="text-white/50">Câmbio</p>
+              <p id="specCambio" class="mt-1 text-white/90">-</p>
+            </div>
+            <div class="glass rounded-2xl p-3 col-span-2">
+              <p class="text-white/50">Cor</p>
+              <p id="specCor" class="mt-1 text-white/90">-</p>
+            </div>
+          </div>
+
+          <a id="interestBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-accent text-black px-4 py-3 text-sm font-medium hover:brightness-105 transition">
+            Tenho interesse neste veículo
+          </a>
+
+          <a href="/estoque" class="mt-3 inline-flex w-full items-center justify-center rounded-full border border-white/15 px-4 py-3 text-sm hover:bg-white/10 transition">
+            Voltar ao estoque
+          </a>
+        </aside>
+      </div>
+
+      <section class="mt-6 rounded-[2rem] border border-white/10 bg-card p-5 md:p-6">
+        <h2 class="text-xl md:text-2xl font-medium">Descrição</h2>
+        <p id="vehicleDescription" class="mt-3 text-white/75 leading-7">Sem descrição informada.</p>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="text-xl md:text-2xl font-medium">Veículos similares</h2>
+        <div id="similarGrid" class="mt-4 grid md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP = 'https://wa.me/message/QSEGW3XPRFXXP1';
+
+    const el = {
+      loading: document.getElementById('loadingState'),
+      error: document.getElementById('errorState'),
+      errorText: document.getElementById('errorText'),
+      content: document.getElementById('contentState'),
+      retryBtn: document.getElementById('retryBtn'),
+      heroImage: document.getElementById('heroImage'),
+      thumbs: document.getElementById('thumbs'),
+      brand: document.getElementById('vehicleBrand'),
+      title: document.getElementById('vehicleTitle'),
+      price: document.getElementById('vehiclePrice'),
+      status: document.getElementById('vehicleStatus'),
+      specAno: document.getElementById('specAno'),
+      specKm: document.getElementById('specKm'),
+      specCombustivel: document.getElementById('specCombustivel'),
+      specCambio: document.getElementById('specCambio'),
+      specCor: document.getElementById('specCor'),
+      description: document.getElementById('vehicleDescription'),
+      interestBtn: document.getElementById('interestBtn'),
+      similarGrid: document.getElementById('similarGrid')
+    };
+
+    let currentPhotos = [];
+
+    function brl(value) {
+      return Number(value || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function getVehicleIdFromPath() {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const raw = parts[parts.length - 1];
+      const id = Number(raw);
+      return Number.isInteger(id) && id > 0 ? id : null;
+    }
+
+    function showState(state) {
+      el.loading.classList.toggle('hidden', state !== 'loading');
+      el.error.classList.toggle('hidden', state !== 'error');
+      el.content.classList.toggle('hidden', state !== 'content');
+    }
+
+    function setStatusLabel(statusRaw) {
+      const status = String(statusRaw || '').toLowerCase();
+      if (status === 'disponivel') {
+        el.status.className = 'inline-flex rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs uppercase tracking-[0.14em] text-accent';
+        el.status.textContent = 'Disponível';
+      } else if (status === 'reservado') {
+        el.status.className = 'inline-flex rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1 text-xs uppercase tracking-[0.14em] text-amber-100';
+        el.status.textContent = 'Reservado';
+      } else {
+        el.status.className = 'inline-flex rounded-full border border-rose-300/35 bg-rose-500/10 px-3 py-1 text-xs uppercase tracking-[0.14em] text-rose-100';
+        el.status.textContent = 'Vendido';
+      }
+    }
+
+    function setMainPhoto(index) {
+      if (!Array.isArray(currentPhotos) || currentPhotos.length === 0) return;
+      const safeIndex = Math.max(0, Math.min(index, currentPhotos.length - 1));
+      el.heroImage.src = currentPhotos[safeIndex];
+    }
+
+    function renderThumbs(photos) {
+      if (!photos || photos.length <= 1) {
+        el.thumbs.innerHTML = '';
+        return;
+      }
+
+      el.thumbs.innerHTML = photos.map((photo, index) => `
+        <button
+          type="button"
+          class="rounded-xl overflow-hidden border border-white/15 hover:border-accent/60 transition"
+          data-photo-index="${index}"
+          aria-label="Ver foto ${index + 1}"
+        >
+          <img src="${photo}" alt="Foto ${index + 1}" class="w-full h-20 object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function renderSimilar(vehicles) {
+      if (!Array.isArray(vehicles) || vehicles.length === 0) {
+        el.similarGrid.innerHTML = '<p class="text-white/60">Sem similares no momento.</p>';
+        return;
+      }
+
+      el.similarGrid.innerHTML = vehicles.map((item) => {
+        const image = Array.isArray(item.fotos) && item.fotos.length > 0 ? item.fotos[0] : '';
+        return `
+          <a href="/veiculo/${item.id}" class="rounded-2xl border border-white/10 bg-card overflow-hidden hover:border-accent/40 transition group">
+            <div class="h-40 bg-black/35">
+              ${image
+                ? `<img src="${image}" alt="${item.marca} ${item.modelo}" class="w-full h-full object-cover object-center group-hover:scale-105 transition" />`
+                : `<div class="w-full h-full flex items-center justify-center text-white/35 text-sm">Sem foto</div>`}
+            </div>
+            <div class="p-3">
+              <p class="text-xs uppercase tracking-[0.12em] text-white/45">${item.marca || '-'}</p>
+              <h3 class="mt-1 text-sm font-medium">${item.modelo || '-'}</h3>
+              <p class="mt-2 text-accent text-sm font-medium">${brl(item.preco)}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderVehicle(data) {
+      const vehicle = data.vehicle;
+      const photos = Array.isArray(vehicle.fotos) && vehicle.fotos.length > 0
+        ? vehicle.fotos
+        : ['https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80'];
+
+      currentPhotos = photos;
+      setMainPhoto(0);
+      renderThumbs(photos);
+
+      el.brand.textContent = vehicle.marca || '-';
+      el.title.textContent = vehicle.modelo || '-';
+      el.price.textContent = brl(vehicle.preco);
+      setStatusLabel(vehicle.status);
+
+      el.specAno.textContent = vehicle.ano || '-';
+      el.specKm.textContent = Number(vehicle.quilometragem || 0).toLocaleString('pt-BR') + ' km';
+      el.specCombustivel.textContent = vehicle.combustivel || '-';
+      el.specCambio.textContent = vehicle.cambio || '-';
+      el.specCor.textContent = vehicle.cor || '-';
+
+      el.description.textContent = vehicle.descricao && vehicle.descricao.trim()
+        ? vehicle.descricao
+        : 'Este veículo está com revisão em dia e pronto para negociação. Fale com nosso time para mais detalhes técnicos e condições comerciais.';
+
+      const msg = encodeURIComponent(`Olá! Tenho interesse no ${vehicle.marca} ${vehicle.modelo} (${vehicle.ano}) - código ${vehicle.id}.`);
+      el.interestBtn.href = `${WHATSAPP}?text=${msg}`;
+
+      renderSimilar(data.similar || []);
+      showState('content');
+    }
+
+    async function loadVehicle() {
+      showState('loading');
+      const id = getVehicleIdFromPath();
+
+      if (!id) {
+        el.errorText.textContent = 'ID do veículo inválido.';
+        showState('error');
+        return;
+      }
+
+      const candidates = [
+        `/api/vehicles/${id}`,
+        `/api/index?resource=vehicle&id=${id}`,
+        `/api/index?module=vehicle&id=${id}`
+      ];
+
+      try {
+        let data = null;
+
+        for (const url of candidates) {
+          try {
+            const response = await fetch(url);
+            const json = await response.json();
+            if (response.ok && json.success && json.vehicle) {
+              data = json;
+              break;
+            }
+          } catch (_) {
+            // tenta próximo endpoint
+          }
+        }
+
+        if (!data) {
+          throw new Error('Não foi possível carregar este veículo.');
+        }
+
+        renderVehicle(data);
+      } catch (error) {
+        el.errorText.textContent = error.message || 'Não foi possível carregar os detalhes deste veículo.';
+        showState('error');
+      }
+    }
+
+    el.retryBtn.addEventListener('click', loadVehicle);
+
+    el.thumbs.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-photo-index]');
+      if (!button) return;
+      const index = Number(button.getAttribute('data-photo-index'));
+      if (!Number.isInteger(index)) return;
+      setMainPhoto(index);
+    });
+
+    loadVehicle();
+  </script>
+</body>
 </html>
-
-
-

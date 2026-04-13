@@ -1,220 +1,329 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atlantic Multimarcas | Seminovos de Qualidade em Aracaju</title>
-    <meta
-      name="description"
-      content="Atlantic Multimarcas: ha mais de 10 anos realizando sonhos sobre rodas com seminovos de qualidade."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-content">
-        <a href="/" class="logo">
-          <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
-          <span>Atlantic Multimarcas</span>
-        </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
-          Menu
-        </button>
-        <nav class="nav" id="navMenu">
-          <a href="/">Inicio</a>
-          <a href="/catalogo">Catalogo</a>
-          <a href="/sobre">Sobre</a>
-          <a href="/contato">Contato</a>
-          <a href="/painel" class="pill-link">Painel</a>
-        </nav>
-      </div>
-    </header>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlantic Multimarcas | Seminovos de Qualidade em Aracaju</title>
+<meta name="description" content="Atlantic Multimarcas — há mais de 10 anos realizando sonhos sobre rodas com seminovos de qualidade em Aracaju. Fale no WhatsApp e encontre seu próximo carro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <main>
-      <section class="hero-slider" aria-label="Banner principal">
-        <div class="container">
-          <div class="slider" id="heroSlider">
-            <article class="slide active slide-1">
-              <div class="slide-content">
-                <p class="eyebrow">Atlantic Multimarcas</p>
-                <h1>Ha mais de 10 anos realizando sonhos sobre rodas.</h1>
-                <p>
-                  Seminovos de qualidade, atendimento transparente e negociacao
-                  segura em Aracaju.
-                </p>
-                <a href="/catalogo" class="btn btn-primary">Ver catalogo</a>
-              </div>
-            </article>
-            <article class="slide slide-2">
-              <div class="slide-content">
-                <p class="eyebrow">Estoque selecionado</p>
-                <h2>Sedans e SUVs prontos para voce acelerar seu proximo sonho.</h2>
-                <p>Veiculos revisados, procedencia e condicoes especiais.</p>
-                <a href="/catalogo" class="btn btn-primary">Quero meu carro</a>
-              </div>
-            </article>
-            <article class="slide slide-3">
-              <div class="slide-content">
-                <p class="eyebrow">Atendimento premium</p>
-                <h2>Tradicao, confianca e dinamismo em cada negociacao.</h2>
-                <p>Agende sua visita e encontre o seminovo ideal para voce.</p>
-                <a href="/contato" class="btn btn-outline">Agendar visita</a>
-              </div>
-            </article>
-          </div>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: '#080805',
+          'background-soft': '#0d0d09',
+          card: '#11110d',
+          foreground: '#ffffff',
+          muted: 'rgba(255,255,255,0.64)',
+          'muted-soft': 'rgba(255,255,255,0.48)',
+          border: 'rgba(255,255,255,0.10)',
+          'border-soft': 'rgba(255,255,255,0.06)',
+          glass: 'rgba(255,255,255,0.05)',
+          accent: '#d6ff3f',
+          'accent-soft': 'rgba(214,255,63,0.12)',
+          success: '#43d38f',
+          warning: '#f2b94b',
+          danger: '#ff7373',
+          info: '#78bfff'
+        },
+        fontFamily: {
+          sans: ['Figtree', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script crossorigin="" src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
 
-          <div class="slider-controls">
-            <button id="prevSlide" aria-label="Slide anterior">&lt;</button>
-            <div class="slider-dots" id="sliderDots"></div>
-            <button id="nextSlide" aria-label="Proximo slide">&gt;</button>
-          </div>
+<style>
+  :root {
+    --background: #080805;
+    --background-soft: #0d0d09;
+    --card: #11110d;
+    --foreground: #ffffff;
+    --muted: rgba(255,255,255,0.64);
+    --muted-soft: rgba(255,255,255,0.48);
+    --border: rgba(255,255,255,0.10);
+    --border-soft: rgba(255,255,255,0.06);
+    --glass: rgba(255,255,255,0.05);
+    --accent: #d6ff3f;
+    --accent-soft: rgba(214,255,63,0.12);
+    --success: #43d38f;
+    --warning: #f2b94b;
+    --danger: #ff7373;
+    --info: #78bfff;
+  }
 
-          <div class="hero-kpis">
-            <ul>
-              <li>
-                <strong>10+ anos</strong>
-                <span class="muted">de historia no mercado automotivo</span>
-              </li>
-              <li>
-                <strong>Seminovos</strong>
-                <span class="muted">de qualidade com inspecao tecnica</span>
-              </li>
-              <li>
-                <strong>Sonhos</strong>
-                <span class="muted">realizados sobre rodas todos os dias</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Figtree', sans-serif;
+  }
 
-      <section class="quick-search-section">
-        <div class="container">
-          <div class="quick-search-card">
-            <h2>Busca rapida</h2>
-            <p class="muted">Encontre por marca, modelo e faixa de preco.</p>
-            <form id="quickSearchForm" class="quick-search-grid">
-              <input type="text" name="marca" placeholder="Marca (ex: Toyota)" />
-              <input type="text" name="modelo" placeholder="Modelo (ex: Corolla)" />
-              <input type="number" name="precoMin" placeholder="Preco minimo" min="0" />
-              <input type="number" name="precoMax" placeholder="Preco maximo" min="0" />
-              <button class="btn btn-primary" type="submit">Buscar agora</button>
-            </form>
-          </div>
-        </div>
-      </section>
+  .text-accent { color: #d6ff3f; }
+  .bg-accent { background-color: #d6ff3f; }
+  .border-accent { border-color: #d6ff3f; }
+  .bg-accent\/5 { background-color: rgba(214,255,63,0.05); }
+  .bg-accent\/10 { background-color: rgba(214,255,63,0.10); }
+  .hover\:text-accent:hover { color: #d6ff3f; }
+  .hover\:border-accent:hover { border-color: #d6ff3f; }
+</style>
+</head>
+<body class="bg-background text-foreground antialiased selection:bg-accent selection:text-black font-sans" style="background-color:#080805;color:#ffffff;font-family:'Figtree',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;">
+<div id="root" class=""><div class="min-h-screen bg-background flex flex-col"><nav class="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3"><div class="max-w-[1440px] mx-auto rounded-full border border-white/10 bg-black/30" style="backdrop-filter: blur(12px);"><div class="flex items-center justify-between px-4 md:px-6 py-3"><a href="#inicio" class="flex items-center space-x-3 cursor-pointer"><div class="w-8 h-8 rounded-full bg-accent text-black flex items-center justify-center text-xs font-medium">AM</div><div class="flex flex-col leading-none"><span class="tracking-tight font-medium text-sm md:text-base">Atlantic Multimarcas</span><span class="text-xs text-white/55 font-light">Seminovos de qualidade</span></div></a><div class="hidden lg:flex items-center space-x-8 text-sm font-light text-white/80"><a href="#inicio" class="hover:text-white transition-colors">Início</a><a href="#sobre" class="hover:text-white transition-colors">Sobre</a><a href="/estoque" class="hover:text-white transition-colors">Estoque</a><a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a><a href="#depoimentos" class="hover:text-white transition-colors">Depoimentos</a><a href="#contato" class="hover:text-white transition-colors">Contato</a></div><div class="flex items-center space-x-3"><a href="tel:+557935121645" class="hidden md:flex items-center space-x-2 text-xs text-white/70 hover:text-white transition-colors"><iconify-icon icon="solar:phone-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>(79) 3512-1645</span></a><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center space-x-2 rounded-full bg-accent text-black px-3 md:px-4 py-2 text-xs md:text-sm font-medium hover:brightness-105 transition-all"><iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span class="hidden sm:inline">WhatsApp</span><span class="sm:hidden">Chamar</span></a></div></div></div></nav><section id="inicio" class="pt-20 md:pt-24"><div class="p-2 md:p-4 h-[88vh] sm:h-[92vh] md:h-[92vh]"><div class="relative w-full h-full rounded-[1.5rem] md:rounded-[2rem] overflow-hidden"><img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&amp;w=2400&amp;auto=format&amp;fit=crop" alt="Atlantic Multimarcas seminovos" class="absolute inset-0 w-full h-full object-cover scale-105"><div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-background"></div><div class="absolute inset-0 bg-gradient-to-r from-background/85 via-background/45 to-transparent"></div><div class="absolute top-20 md:top-28 inset-x-0 px-4 sm:px-6 md:px-12 flex flex-col md:flex-row justify-between gap-3 md:gap-4 z-10 max-w-[1440px] mx-auto"><div class="flex flex-wrap items-center gap-2 sm:gap-3"><div class="rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-2 text-xs text-white/80" style="backdrop-filter: blur(12px);"><span class="text-accent font-medium">+10 anos</span> realizando sonhos sobre rodas</div><div class="rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-2 text-xs text-white/80 flex items-center gap-2" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:map-point-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Aracaju/SE</span></div></div><a href="#contato" class="hidden md:inline-flex self-start items-center gap-2 text-xs text-white/70 hover:text-white transition-colors"><iconify-icon icon="solar:arrow-down-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Veja contato e localização</span></a></div><div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-12 z-20"><div class="flex flex-col lg:flex-row lg:items-end max-w-[1440px] mr-auto ml-auto gap-x-10 gap-y-6 sm:gap-y-8 md:gap-y-10 justify-between"><div class="max-w-3xl"><div class="flex items-center space-x-3 mb-3 md:mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Atlantic Multimarcas</span></div><h1 class="text-3xl sm:text-5xl md:text-7xl leading-[1.02] font-medium tracking-tight mb-4 md:mb-5 max-w-[15ch] sm:max-w-none">Seminovos de qualidade para você realizar seu sonho sobre rodas</h1><p class="text-xs sm:text-base md:text-lg leading-relaxed font-light text-white/78 max-w-xl md:max-w-2xl">Há mais de 10 anos conectando clientes aos melhores seminovos de Aracaju, com confiança, procedência e atendimento de verdade.</p></div><div class="w-full lg:w-auto lg:max-w-lg rounded-[1.5rem] md:rounded-[2rem] border border-white/10 bg-white/5 p-4 sm:p-5 md:p-6" style="backdrop-filter: blur(14px);"><div class="grid grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-6"><div class="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4"><div class="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">+10</div><div class="text-xs text-white/65 font-light mt-1">anos de mercado</div></div><div class="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4"><div class="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">100%</div><div class="text-xs text-white/65 font-light mt-1">humano</div></div><div class="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4"><div class="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">SE</div><div class="text-xs text-white/65 font-light mt-1">Aracaju</div></div></div><div class="flex flex-col sm:flex-row gap-3"><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-black px-5 py-3 text-sm font-medium hover:brightness-105 transition-all w-full sm:w-auto"><iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Falar no WhatsApp</span></a><a href="/estoque" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-light text-white hover:bg-white/10 transition-all w-full sm:w-auto"><iconify-icon icon="solar:car-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Ver veículos</span></a></div><div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-white/10 flex flex-col gap-3"><div class="flex items-start gap-3 text-xs text-white/70"><iconify-icon icon="solar:shield-check-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Compra com mais segurança, transparência e suporte no atendimento.</span></div><a href="tel:+557935121645" class="text-xs text-accent hover:text-white transition-colors whitespace-nowrap">(79) 3512-1645</a></div></div></div></div></div></div></section><section id="sobre" class="py-20 md:py-32 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto"><div class="flex flex-col lg:flex-row justify-between gap-12 md:gap-16 lg:gap-24"><div class="lg:w-1/2"><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Sobre a Atlantic Multimarcas</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-6 md:mb-8 max-w-2xl">Mais de 10 anos ajudando clientes a comprar seminovos com confiança em Aracaju</h2><div class="border-b border-white/10 pb-6 md:pb-8 max-w-2xl"><p class="text-muted font-light text-sm md:text-base leading-relaxed mb-4">A Atlantic Multimarcas nasceu com um propósito simples: oferecer veículos seminovos de qualidade, com atendimento transparente e uma experiência de compra segura do início ao fim.</p><p class="text-muted font-light text-sm md:text-base leading-relaxed mb-4">Ao longo de mais de uma década, construímos nossa reputação com base em relacionamento, credibilidade e cuidado na seleção de cada veículo do estoque.</p><p class="text-muted font-light text-sm md:text-base leading-relaxed">Aqui, você encontra atendimento próximo, avaliação do seu usado na troca, apoio na simulação de financiamento e a confiança de negociar com uma loja que leva a sério o sonho de cada cliente.</p></div><div class="flex flex-col sm:flex-row gap-4 mt-6 md:mt-8"><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center gap-3 group"><span class="text-base font-light group-hover:text-accent transition-colors">Quero atendimento no WhatsApp</span><div class="w-10 h-10 rounded-xl bg-accent flex items-center justify-center text-background group-hover:scale-105 transition-transform"><iconify-icon icon="solar:arrow-right-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div><div class="lg:w-1/2 grid grid-cols-2 gap-y-8 md:gap-y-10 gap-x-6 md:gap-x-8"><div class="flex flex-col"><div class="flex items-end mb-2"><span class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">+10</span></div><span class="text-muted font-light text-sm">anos realizando sonhos sobre rodas</span></div><div class="flex flex-col"><div class="flex items-end mb-2"><span class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">100%</span></div><span class="text-muted font-light text-sm">atendimento com transparência</span></div><div class="flex flex-col"><div class="flex items-end mb-2"><span class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">Estoque</span></div><span class="text-muted font-light text-sm">selecionado com foco em qualidade</span></div><div class="flex flex-col"><div class="flex items-end mb-2"><span class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">Aracaju</span></div><span class="text-muted font-light text-sm">localização estratégica e fácil acesso</span></div></div></div></section><section id="diferenciais" class="py-20 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto relative"><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] bg-accent/5 rounded-full -z-10" style="filter: blur(6rem);"></div><div class="text-center mb-12 md:mb-16 flex flex-col items-center"><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Diferenciais</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight max-w-3xl leading-tight">O cuidado de uma loja séria para você comprar seu próximo seminovo com mais tranquilidade</h2></div><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6"><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:verified-check-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Seminovos selecionados</h3><p class="text-muted font-light text-sm leading-relaxed">Veículos escolhidos com critério para entregar mais segurança e confiança na compra.</p></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:shield-check-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Procedência e confiança</h3><p class="text-muted font-light text-sm leading-relaxed">Negociação clara, atendimento sério e compromisso com uma experiência segura.</p></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:user-hand-up-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Atendimento personalizado</h3><p class="text-muted font-light text-sm leading-relaxed">Entendemos o seu momento e indicamos opções alinhadas ao seu perfil e orçamento.</p></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:card-transfer-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Facilidade no financiamento</h3><p class="text-muted font-light text-sm leading-relaxed">Apoiamos sua simulação para tornar a compra mais prática e acessível.</p></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:refresh-circle-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Avaliamos seu usado na troca</h3><p class="text-muted font-light text-sm leading-relaxed">Seu veículo atual pode entrar no negócio, facilitando a realização da troca.</p></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border hover:border-white/10 transition-colors group"><div class="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-accent mb-6 md:mb-8 group-hover:scale-105 transition-transform"><iconify-icon icon="solar:map-point-linear" width="24" height="24" style="--svg-stroke-width: 1.5;"></iconify-icon></div><h3 class="text-xl font-medium tracking-tight mb-4">Localização de fácil acesso</h3><p class="text-muted font-light text-sm leading-relaxed">Estamos em Aracaju, em ponto estratégico para você visitar com comodidade.</p></div></div></section><section id="destaques" class="py-20 md:py-24 overflow-hidden"><div class="px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"><div><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Veículos em destaque</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight">Escolhas que valorizam seu próximo passo</h2></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="hidden md:inline-flex items-center space-x-3 text-sm font-light hover:text-accent transition-colors pb-2 border-b border-white/10 hover:border-accent"><span>Consultar estoque no WhatsApp</span><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></a></div><div class="flex gap-4 md:gap-6 overflow-x-auto px-4 sm:px-6 md:px-12 pb-10 md:pb-12 snap-x snap-mandatory" style="scrollbar-width: none;"><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Jeep Compass Longitude" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Jeep Compass Longitude</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 134.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2021/2022</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Automático</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>38.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Toyota Corolla XEi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Toyota Corolla XEi</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 142.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2022/2023</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Automático</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>24.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Honda HR-V EXL" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Honda HR-V EXL</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 118.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2021/2021</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>CVT</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>41.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Hyundai Creta Limited" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Hyundai Creta Limited</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 129.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2022/2022</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Automático</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>29.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Chevrolet Onix Premier" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Chevrolet Onix Premier</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 94.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2023/2023</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Automático</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>18.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div><div class="min-w-[17.5rem] sm:min-w-[20rem] md:min-w-[25rem] w-full md:w-[25rem] h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group shrink-0 snap-center"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Volkswagen Nivus Highline" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"><div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div><div class="absolute top-5 md:top-6 left-5 md:left-6 right-5 md:right-6 flex justify-between items-center z-10"><span class="rounded-full px-3 md:px-4 py-1.5 text-xs font-medium tracking-wider uppercase border border-white/10 bg-white/5" style="backdrop-filter: blur(12px);">Em destaque</span><div class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" style="backdrop-filter: blur(12px);"><iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></div><div class="absolute bottom-5 md:bottom-6 left-5 md:left-6 right-5 md:right-6 z-10 flex flex-col"><h3 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Volkswagen Nivus Highline</h3><div class="rounded-[1.25rem] md:rounded-[1.5rem] p-4 flex flex-col gap-4 border border-white/10 bg-black/35" style="backdrop-filter: blur(14px);"><div class="flex justify-between items-center pb-3 border-b border-white/10"><span class="text-xs text-white/60 font-light">Valor sugerido</span><span class="text-base md:text-lg font-medium tracking-tight text-accent">R$ 122.900</span></div><div class="grid grid-cols-2 gap-3 text-xs font-light text-white/80"><div class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>2022/2023</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:transmission-circle-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Automático</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:routing-2-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>26.000 km</span></div><div class="flex items-center gap-2"><iconify-icon icon="solar:gas-station-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Flex</span></div></div><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors"><span>Tenho interesse</span><div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="--svg-stroke-width: 1.5;"></iconify-icon></div></a></div></div></div></div></section><section class="py-20 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto"><div class="flex flex-col lg:flex-row justify-between gap-10 md:gap-12 lg:gap-20"><div class="lg:w-[34rem]"><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Como funciona</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-6">Um processo simples, comercial e seguro para você sair de carro</h2><p class="text-muted text-sm md:text-base font-light leading-relaxed max-w-xl">Da escolha do veículo ao atendimento final, a Atlantic Multimarcas busca tornar a sua experiência mais clara, ágil e confiável.</p></div><div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"><div class="rounded-[1.5rem] md:rounded-[2rem] border border-border bg-card p-6 md:p-8"><div class="text-accent text-sm font-medium mb-4">01</div><h3 class="text-xl font-medium tracking-tight mb-3">Escolha seu seminovo</h3><p class="text-muted text-sm font-light leading-relaxed">Veja os destaques e fale com nossa equipe para encontrar o modelo ideal para o seu momento.</p></div><div class="rounded-[1.5rem] md:rounded-[2rem] border border-border bg-card p-6 md:p-8"><div class="text-accent text-sm font-medium mb-4">02</div><h3 class="text-xl font-medium tracking-tight mb-3">Fale com nosso atendimento</h3><p class="text-muted text-sm font-light leading-relaxed">No WhatsApp, você tira dúvidas, recebe informações e tem atendimento rápido e direto.</p></div><div class="rounded-[1.5rem] md:rounded-[2rem] border border-border bg-card p-6 md:p-8"><div class="text-accent text-sm font-medium mb-4">03</div><h3 class="text-xl font-medium tracking-tight mb-3">Simule financiamento ou troca</h3><p class="text-muted text-sm font-light leading-relaxed">Analisamos possibilidades para facilitar sua compra, inclusive com avaliação do seu usado.</p></div><div class="rounded-[1.5rem] md:rounded-[2rem] border border-border bg-card p-6 md:p-8"><div class="text-accent text-sm font-medium mb-4">04</div><h3 class="text-xl font-medium tracking-tight mb-3">Finalize sua compra com segurança</h3><p class="text-muted text-sm font-light leading-relaxed">Negociação transparente, suporte no processo e mais confiança para fechar seu próximo carro.</p></div></div></div></section><section id="depoimentos" class="py-20 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto relative overflow-hidden"><div class="flex flex-col items-center text-center mb-12 md:mb-16 relative z-10"><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Depoimentos</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight max-w-3xl leading-tight">Confiança se constrói no atendimento e se confirma na experiência de quem compra</h2></div><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6"><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“Fui muito bem atendido do começo ao fim. A equipe passou confiança, explicou tudo com clareza e consegui fechar meu carro com tranquilidade.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">Carlos Henrique</h4><span class="text-xs text-muted font-light mt-1">Aracaju/SE</span></div></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“Gostei muito da transparência no atendimento. O carro estava exatamente como me apresentaram e todo o processo foi bem seguro.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">Juliana Santos</h4><span class="text-xs text-muted font-light mt-1">Nossa Senhora do Socorro/SE</span></div></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“Consegui fazer a troca do meu usado e sair satisfeito com o negócio. Atendimento rápido, direto e sem enrolação.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">Rafael Oliveira</h4><span class="text-xs text-muted font-light mt-1">Aracaju/SE</span></div></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“A Atlantic me passou credibilidade desde o primeiro contato no WhatsApp. Fui à loja, conheci o carro e fechei com confiança.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">Mariana Souza</h4><span class="text-xs text-muted font-light mt-1">São Cristóvão/SE</span></div></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“Equipe atenciosa, veículos muito bem apresentados e uma negociação justa. Indico para quem procura seminovo com mais segurança.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">André Luiz</h4><span class="text-xs text-muted font-light mt-1">Barra dos Coqueiros/SE</span></div></div><div class="bg-card rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-border"><div class="flex flex-col"><div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent mb-5"><iconify-icon icon="solar:user-linear" width="20" height="20" style="--svg-stroke-width: 1.5;"></iconify-icon></div><p class="text-sm font-light text-white/80 leading-relaxed mb-6">“Excelente experiência. Atendimento humano, sem pressão, e suporte para entender a melhor opção para o meu orçamento.”</p><div class="w-8 h-px bg-border mb-5"></div><h4 class="font-medium text-sm tracking-tight">Fernanda Lima</h4><span class="text-xs text-muted font-light mt-1">Aracaju/SE</span></div></div></div></section><section id="contato" class="py-20 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto"><div class="rounded-[1.5rem] md:rounded-[2rem] border border-white/10 bg-gradient-to-br from-card to-black p-6 sm:p-8 md:p-12 lg:p-14 relative overflow-hidden"><div class="absolute top-0 right-0 w-[22rem] h-[22rem] bg-accent/10 rounded-full" style="filter: blur(6rem);"></div><div class="relative z-10 flex flex-col lg:flex-row justify-between gap-8 md:gap-10 lg:items-end"><div class="max-w-3xl"><div class="flex items-center space-x-3 mb-4"><div class="w-5 h-1 rounded-full bg-accent"></div><span class="text-accent uppercase text-xs tracking-wider font-normal">Contato</span></div><h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-5">Pronto(a) pra realizar o seu?</h2><p class="text-white/75 text-sm md:text-base font-light leading-relaxed max-w-2xl">Fale com a Atlantic Multimarcas, conheça as opções disponíveis e receba atendimento rápido para encontrar o seminovo ideal para você.</p><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 md:mt-8"><div class="rounded-[1.25rem] md:rounded-[1.5rem] border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-2 text-accent mb-3"><iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span class="text-xs uppercase tracking-wider">WhatsApp</span></div><p class="text-sm text-white/80 font-light leading-relaxed">Atendimento rápido para tirar dúvidas e consultar veículos.</p></div><div class="rounded-[1.25rem] md:rounded-[1.5rem] border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-2 text-accent mb-3"><iconify-icon icon="solar:phone-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span class="text-xs uppercase tracking-wider">Telefone</span></div><p class="text-sm text-white/80 font-light leading-relaxed">(79) 3512-1645</p></div><div class="rounded-[1.25rem] md:rounded-[1.5rem] border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-2 text-accent mb-3"><iconify-icon icon="solar:map-point-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span class="text-xs uppercase tracking-wider">Endereço</span></div><p class="text-sm text-white/80 font-light leading-relaxed">Av. Hermes Fontes, 728 - Suíça, Aracaju - SE</p></div></div></div><div class="w-full lg:w-auto flex flex-col gap-3"><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-black px-6 py-3 text-sm font-medium hover:brightness-105 transition-all w-full lg:min-w-[16rem]"><iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Chamar no WhatsApp</span></a><a href="tel:+557935121645" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-light text-white hover:bg-white/10 transition-all w-full lg:min-w-[16rem]"><iconify-icon icon="solar:phone-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Ligar para atendimento</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Hermes+Fontes,+728+-+Su%C3%AD%C3%A7a,+Aracaju+-+SE,+49050-000" target="_blank" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-light text-white hover:bg-white/10 transition-all w-full lg:min-w-[16rem]"><iconify-icon icon="solar:map-point-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span>Visitar a loja</span></a></div></div></div></section><footer class="py-8 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto border-t border-border"><div class="flex flex-col lg:flex-row justify-between gap-8"><div class="max-w-xl"><div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-full bg-accent text-black flex items-center justify-center text-xs font-medium">AM</div><span class="text-base font-medium tracking-tight">Atlantic Multimarcas</span></div><p class="text-xs text-muted font-light leading-relaxed">Há mais de 10 anos realizando sonhos sobre rodas com seminovos de qualidade.</p></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs"><div><h4 class="text-white font-medium mb-3">Contato</h4><div class="flex flex-col gap-2 text-muted font-light"><a href="tel:+557935121645" class="hover:text-white transition-colors">(79) 3512-1645</a><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="hover:text-white transition-colors">WhatsApp</a></div></div><div><h4 class="text-white font-medium mb-3">Navegação</h4><div class="flex flex-col gap-2 text-muted font-light"><a href="#inicio" class="hover:text-white transition-colors">Início</a><a href="#sobre" class="hover:text-white transition-colors">Sobre</a><a href="/estoque" class="hover:text-white transition-colors">Estoque</a><a href="#contato" class="hover:text-white transition-colors">Contato</a></div></div><div><h4 class="text-white font-medium mb-3">Endereço</h4><p class="text-muted font-light leading-relaxed">Av. Hermes Fontes, 728 - Suíça, Aracaju - SE, 49050-000</p></div></div></div><div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-muted font-light"><p>© 2026 Atlantic Multimarcas. Todos os direitos reservados.</p><p>Seminovos de qualidade em Aracaju/SE.</p></div></footer><a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 rounded-full bg-accent text-black px-4 py-3 text-sm font-medium shadow-2xl hover:brightness-105 transition-all"><iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style="--svg-stroke-width: 1.5;"></iconify-icon><span class="hidden sm:inline">WhatsApp</span></a></div></div>
 
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <h2>Destaques</h2>
-            <p>
-              Temos <strong id="availableCount">0</strong> veiculos disponiveis
-              agora.
-            </p>
-          </div>
-          <div class="grid cards-grid" id="featuredVehicles">
-            <p class="loading">Carregando veiculos em destaque...</p>
-          </div>
-        </div>
-      </section>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { motion } = window.Motion;
 
-      <section class="section about-home">
-        <div class="container about-grid">
-          <div>
-            <h2>Sobre a Atlantic Multimarcas</h2>
-            <p>
-              Ha mais de uma decada, a Atlantic Multimarcas oferece seminovos
-              de qualidade com foco em confianca, transparencia e excelencia.
-            </p>
-            <ul class="clean-list">
-              <li>Veiculos revisados e selecionados</li>
-              <li>Atendimento consultivo e profissional</li>
-              <li>Tradicao e credibilidade em Aracaju</li>
-            </ul>
-          </div>
-          <aside class="cta-box">
-            <h3>Fale com nosso time</h3>
-            <p>Segunda a Sexta, 08:00-18:00.</p>
-            <a class="btn btn-primary" href="/contato">Chamar no telefone</a>
-          </aside>
-        </div>
-      </section>
+const WHATSAPP = "https://wa.me/message/QSEGW3XPRFXXP1";
+const PHONE = "tel:+557935121645";
 
-      <section class="section contact-home">
-        <div class="container">
-          <div class="section-header">
-            <h2>Contato</h2>
-            <p>Atendimento rapido e personalizado.</p>
-          </div>
-          <form id="homeContactForm" class="contact-form">
-            <div class="two-col">
-              <label>
-                Nome
-                <input type="text" name="nome" required />
-              </label>
-              <label>
-                Email
-                <input type="email" name="email" required />
-              </label>
+const Subheading = ({ text }) => (
+  <div className="flex items-center space-x-3 mb-4">
+    <div className="w-5 h-1 rounded-full bg-accent"></div>
+    <span className="text-accent uppercase text-xs tracking-wider font-normal">{text}</span>
+  </div>
+);
+
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <motion.nav
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3"
+    >
+      <div className={"max-w-[1440px] mx-auto rounded-full border border-white/10 " + (scrolled ? "bg-black/55" : "bg-black/30")} style={{backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)"}}>
+        <div className="flex items-center justify-between px-4 md:px-6 py-3">
+          <a href="#inicio" className="flex items-center space-x-3 cursor-pointer">
+            <div className="w-8 h-8 rounded-full bg-accent text-black flex items-center justify-center text-xs font-medium">AM</div>
+            <div className="flex flex-col leading-none">
+              <span className="tracking-tight font-medium text-sm md:text-base">Atlantic Multimarcas</span>
+              <span className="text-xs text-white/55 font-light">Seminovos de qualidade</span>
             </div>
-            <label>
-              Telefone
-              <input type="text" name="telefone" />
-            </label>
-            <label>
-              Mensagem
-              <textarea name="mensagem" rows="4" required></textarea>
-            </label>
-            <button class="btn btn-primary" type="submit">Enviar mensagem</button>
-            <p id="homeContactFeedback" class="feedback"></p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a href="/" class="logo">
-            <img src="/images/atlantic-logo.jpg" alt="Logo Atlantic Multimarcas" />
-            <span>Atlantic Multimarcas</span>
           </a>
-          <p>
-            Ha mais de 10 anos realizando sonhos sobre rodas com seminovos de
-            qualidade.
+
+          <div className="hidden lg:flex items-center space-x-8 text-sm font-light text-white/80">
+            <a href="#inicio" className="hover:text-white transition-colors">Início</a>
+            <a href="#sobre" className="hover:text-white transition-colors">Sobre</a>
+            <a href="/estoque" className="hover:text-white transition-colors">Estoque</a>
+            <a href="#diferenciais" className="hover:text-white transition-colors">Diferenciais</a>
+            <a href="#depoimentos" className="hover:text-white transition-colors">Depoimentos</a>
+            <a href="#contato" className="hover:text-white transition-colors">Contato</a>
+          </div>
+
+          <div className="flex items-center space-x-3">
+            <a href={PHONE} className="hidden md:flex items-center space-x-2 text-xs text-white/70 hover:text-white transition-colors">
+              <iconify-icon icon="solar:phone-linear" width="18" height="18" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+              <span>(79) 3512-1645</span>
+            </a>
+            <a href={WHATSAPP} target="_blank" className="inline-flex items-center space-x-2 rounded-full bg-accent text-black px-3 md:px-4 py-2 text-xs md:text-sm font-medium hover:brightness-105 transition-all">
+              <iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+              <span className="hidden sm:inline">WhatsApp</span>
+              <span className="sm:hidden">Chamar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </motion.nav>
+  );
+};
+
+const Hero = () => (
+  <section id="inicio" className="pt-20 md:pt-24">
+    <div className="p-2 md:p-4 h-[88vh] sm:h-[92vh] md:h-[92vh]">
+      <div className="relative w-full h-full rounded-[1.5rem] md:rounded-[2rem] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=2400&auto=format&fit=crop"
+          alt="Atlantic Multimarcas seminovos"
+          className="absolute inset-0 w-full h-full object-cover scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/45 to-transparent"></div>
+
+        <div className="absolute top-20 md:top-28 inset-x-0 px-4 sm:px-6 md:px-12 flex flex-col md:flex-row justify-between gap-3 md:gap-4 z-10 max-w-[1440px] mx-auto">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-2 text-xs text-white/80" style={{backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)"}}>
+              <span className="text-accent font-medium">+10 anos</span> realizando sonhos sobre rodas
+            </div>
+            <div className="rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-2 text-xs text-white/80 flex items-center gap-2" style={{backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)"}}>
+              <iconify-icon icon="solar:map-point-linear" width="16" height="16" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+              <span>Aracaju/SE</span>
+            </div>
+          </motion.div>
+
+          <motion.a initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} href="#contato" className="hidden md:inline-flex self-start items-center gap-2 text-xs text-white/70 hover:text-white transition-colors">
+            <iconify-icon icon="solar:arrow-down-linear" width="16" height="16" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+            <span>Veja contato e localização</span>
+          </motion.a>
+        </div>
+
+        <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-12 z-20">
+          <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row justify-between lg:items-end gap-x-10 gap-y-6 sm:gap-y-8 md:gap-y-10">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="max-w-3xl"
+            >
+              <Subheading text="Atlantic Multimarcas" />
+              <h1 className="text-3xl sm:text-5xl md:text-7xl font-medium tracking-tight leading-[1.02] mb-4 md:mb-5 max-w-[15ch] sm:max-w-none">
+                Seminovos de qualidade para você realizar seu sonho sobre rodas
+              </h1>
+              <p className="text-xs sm:text-base md:text-lg text-white/78 font-light leading-relaxed max-w-xl md:max-w-2xl">
+                Há mais de 10 anos conectando clientes aos melhores seminovos de Aracaju, com confiança,
+                procedência e atendimento de verdade.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="w-full lg:w-auto lg:max-w-lg rounded-[1.5rem] md:rounded-[2rem] border border-white/10 bg-white/5 p-4 sm:p-5 md:p-6"
+              style={{backdropFilter:"blur(14px)",WebkitBackdropFilter:"blur(14px)"}}
+            >
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-6">
+                <div className="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
+                  <div className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">+10</div>
+                  <div className="text-xs text-white/65 font-light mt-1">anos de mercado</div>
+                </div>
+                <div className="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
+                  <div className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">100%</div>
+                  <div className="text-xs text-white/65 font-light mt-1">humano</div>
+                </div>
+                <div className="rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
+                  <div className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-accent">SE</div>
+                  <div className="text-xs text-white/65 font-light mt-1">Aracaju</div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href={WHATSAPP} target="_blank" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-black px-5 py-3 text-sm font-medium hover:brightness-105 transition-all w-full sm:w-auto">
+                  <iconify-icon icon="solar:chat-round-dots-linear" width="18" height="18" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+                  <span>Falar no WhatsApp</span>
+                </a>
+                <a href="/estoque" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-light text-white hover:bg-white/10 transition-all w-full sm:w-auto">
+                  <iconify-icon icon="solar:car-linear" width="18" height="18" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+                  <span>Ver veículos</span>
+                </a>
+              </div>
+
+              <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-white/10 flex flex-col gap-3">
+                <div className="flex items-start gap-3 text-xs text-white/70">
+                  <iconify-icon icon="solar:shield-check-linear" width="18" height="18" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+                  <span>Compra com mais segurança, transparência e suporte no atendimento.</span>
+                </div>
+                <a href={PHONE} className="text-xs text-accent hover:text-white transition-colors whitespace-nowrap">
+                  (79) 3512-1645
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const About = () => (
+  <section id="sobre" className="py-20 md:py-32 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto">
+    <div className="flex flex-col lg:flex-row justify-between gap-12 md:gap-16 lg:gap-24">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        className="lg:w-1/2"
+      >
+        <Subheading text="Sobre a Atlantic Multimarcas" />
+        <h2 className="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-6 md:mb-8 max-w-2xl">
+          Mais de 10 anos ajudando clientes a comprar seminovos com confiança em Aracaju
+        </h2>
+        <div className="border-b border-white/10 pb-6 md:pb-8 max-w-2xl">
+          <p className="text-muted font-light text-sm md:text-base leading-relaxed mb-4">
+            A Atlantic Multimarcas nasceu com um propósito simples: oferecer veículos seminovos de qualidade,
+            com atendimento transparente e uma experiência de compra segura do início ao fim.
+          </p>
+          <p className="text-muted font-light text-sm md:text-base leading-relaxed mb-4">
+            Ao longo de mais de uma década, construímos nossa reputação com base em relacionamento, credibilidade
+            e cuidado na seleção de cada veículo do estoque.
+          </p>
+          <p className="text-muted font-light text-sm md:text-base leading-relaxed">
+            Aqui, você encontra atendimento próximo, avaliação do seu usado na troca, apoio na simulação de financiamento
+            e a confiança de negociar com uma loja que leva a sério o sonho de cada cliente.
           </p>
         </div>
-        <div>
-          <h4>Contato</h4>
-          <p>Telefone: (79) 3512-1645</p>
-          <p>Endereco: Av. Hermes Fontes, 728 - Suica, Aracaju - SE, 49050-000</p>
-          <p>Horario: Segunda a Sexta, 08:00-18:00</p>
+
+        <div className="flex flex-col sm:flex-row gap-4 mt-6 md:mt-8">
+          <a href={WHATSAPP} target="_blank" className="inline-flex items-center gap-3 group">
+            <span className="text-base font-light group-hover:text-accent transition-colors">Quero atendimento no WhatsApp</span>
+            <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center text-background group-hover:scale-105 transition-transform">
+              <iconify-icon icon="solar:arrow-right-linear" width="20" height="20" style={{"--svg-stroke-width":"1.5"}}></iconify-icon>
+            </div>
+          </a>
         </div>
-        <div>
-          <h4>Links rapidos</h4>
-          <a href="/catalogo">Ver estoque</a>
-          <a href="/sobre">Quem somos</a>
-          <a href="/contato">Fale conosco</a>
+      </motion.div>
+
+      <div className="lg:w-1/2 grid grid-cols-2 gap-y-8 md:gap-y-10 gap-x-6 md:gap-x-8">
+        <div className="flex flex-col">
+          <div className="flex items-end mb-2">
+            <span className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">+10</span>
+          </div>
+          <span className="text-muted font-light text-sm">anos realizando sonhos sobre rodas</span>
+        </div>
+        <div className="flex flex-col">
+          <div className="flex items-end mb-2">
+            <span className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">100%</span>
+          </div>
+          <span className="text-muted font-light text-sm">atendimento com transparência</span>
+        </div>
+        <div className="flex flex-col">
+          <div className="flex items-end mb-2">
+            <span className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">Estoque</span>
+          </div>
+          <span className="text-muted font-light text-sm">selecionado com foco em qualidade</span>
+        </div>
+        <div className="flex flex-col">
+          <div className="flex items-end mb-2">
+            <span className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight">Aracaju</span>
+          </div>
+          <span className="text-muted font-light text-sm">localização estratégica e fácil acesso</span>
         </div>
       </div>
-      <p class="copyright">
-        &copy; <span id="year"></span> Atlantic Multimarcas. Todos os direitos reservados.
-      </p>
-    </footer>
+    </div>
+  </section>
+);
 
-    <script src="/js/api.js"></script>
-    <script src="/js/main.js"></script>
-    <script src="/js/home.js"></script>
-  </body>
-</html>
-
-
-
+const Features = () => {
+  const features = [
+    { icon: "solar:verified-check-linear", title: "Seminovos selecionados", text: "Veículos escolhidos com critério para entregar mais segurança e confiança na compra." },
+    { icon</script><script>
+(function () {
+  if (document.getElementById('admin-direct-btn')) return;
+  var a = document.createElement('a');
+  a.id = 'admin-direct-btn';
+  a.href = '/painel';
+  a.textContent = 'Painel Admin';
+  a.setAttribute('aria-label', 'Abrir painel administrativo');
+  a.style.cssText = 'position:fixed;right:16px;bottom:82px;z-index:2147483647;background:#d6ff3f;color:#000;padding:12px 16px;border-radius:9999px;font:600 14px Figtree,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);text-decoration:none';
+  document.body.appendChild(a);
+})();
+</script>
+<script src="/js/highlights-dynamic.js"></script>
+</body></html>

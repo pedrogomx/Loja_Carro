@@ -7,6 +7,7 @@ const dotenv = require("dotenv");
 const bcrypt = require("bcrypt");
 const authRoutes = require("./routes/authRoutes");
 const vehicleRoutes = require("./routes/vehicleRoutes");
+const vehicleController = require("./controllers/vehicleController");
 const contactRoutes = require("./routes/contactRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
@@ -62,6 +63,10 @@ app.get("/catalogo", (req, res) => {
   res.sendFile(path.join(frontendDir, "catalogo.html"));
 });
 
+app.get("/estoque", (req, res) => {
+  res.sendFile(path.join(frontendDir, "estoque.html"));
+});
+
 app.get("/sobre", (req, res) => {
   res.sendFile(path.join(frontendDir, "sobre.html"));
 });
@@ -83,6 +88,61 @@ app.get("/api/csrf-token", csrfProtection, (req, res) => {
     success: true,
     csrfToken: req.csrfToken()
   });
+});
+
+// Compatibilidade para ambientes com rewrite para /api/index
+app.get("/api/index", async (req, res, next) => {
+  try {
+    const detailId = Number(req.query.id || req.query.vehicleId);
+    const isVehicleDetailResource =
+      req.query.resource === "vehicle" ||
+      req.query.resource === "veiculo" ||
+      req.query.module === "vehicle" ||
+      req.query.module === "veiculo" ||
+      req.query.action === "detail";
+
+    if (isVehicleDetailResource && Number.isInteger(detailId) && detailId > 0) {
+      req.params = { id: String(detailId) };
+      return vehicleController.detail(req, res, next);
+    }
+
+    const isVehiclesResource =
+      req.query.resource === "vehicles" ||
+      req.query.resource === "veiculos" ||
+      req.query.module === "vehicles" ||
+      req.query.module === "veiculos" ||
+      (typeof req.query.path === "string" && req.query.path.includes("vehicles"));
+
+    const hasVehiclesFilters =
+      req.query.search !== undefined ||
+      req.query.marca !== undefined ||
+      req.query.modelo !== undefined ||
+      req.query.status !== undefined ||
+      req.query.ordenar !== undefined ||
+      req.query.precoMin !== undefined ||
+      req.query.precoMax !== undefined ||
+      req.query.ano !== undefined ||
+      req.query.anoMin !== undefined ||
+      req.query.anoMax !== undefined ||
+      req.query.kmMax !== undefined ||
+      req.query.limit !== undefined ||
+      req.query.page !== undefined ||
+      req.query.destaque !== undefined ||
+      req.query.combustivel !== undefined ||
+      req.query.cambio !== undefined ||
+      req.query.cor !== undefined;
+
+    if (isVehiclesResource || hasVehiclesFilters) {
+      return vehicleController.list(req, res, next);
+    }
+
+    return res.status(400).json({
+      success: false,
+      message: "Recurso inválido."
+    });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 app.use("/api", (req, res, next) => {

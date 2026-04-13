@@ -6,14 +6,11 @@
     <title>Painel | Atlantic Multimarcas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css?v=bw-logo-3" />
-    <link rel="stylesheet" href="/css/admin.css?v=bw-logo-3" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
   </head>
-  <body>
+  <body class="admin-page">
     <header class="site-header">
       <div class="container header-content">
         <a href="/" class="logo">
@@ -21,8 +18,9 @@
           <span>Atlantic Multimarcas</span>
         </a>
         <nav class="nav">
-          <a href="/">InÌcio</a>
-          <a href="/catalogo">Cat·logo</a>
+          <a href="/">In√≠cio</a>
+          <a href="/estoque">Estoque</a>
+          <a href="/contato">Contato</a>
           <a href="/painel" class="active">Painel</a>
         </nav>
       </div>
@@ -31,8 +29,9 @@
     <main class="section">
       <div class="container">
         <section id="loginSection" class="admin-card login-card">
+          <p class="admin-eyebrow">Atlantic Admin</p>
           <h1>Acesso administrativo</h1>
-          <p class="muted">FaÁa login para gerenciar estoque e destaque.</p>
+          <p class="muted">Fa√ßa login para gerenciar estoque, status e destaques.</p>
           <form id="loginForm">
             <label>
               Email
@@ -50,7 +49,7 @@
             <summary>Esqueci minha senha</summary>
             <form id="forgotForm" class="inline-form">
               <label>
-                Email de recuperaÁ„o
+                Email de recupera√ß√£o
                 <input type="email" name="email" required />
               </label>
               <button type="submit" class="btn btn-ghost">Gerar token</button>
@@ -73,7 +72,8 @@
         <section id="adminPanel" class="admin-hidden">
           <div class="panel-header">
             <div>
-              <h1>Painel de gest„o</h1>
+              <p class="admin-eyebrow">Painel</p>
+              <h1>Painel de gest√£o</h1>
               <p class="muted">Controle completo do estoque da Atlantic Multimarcas.</p>
             </div>
             <button id="logoutBtn" class="btn btn-ghost" type="button">Sair</button>
@@ -81,18 +81,18 @@
 
           <div class="stats-grid" id="statsGrid">
             <article class="admin-card"><h3>Total</h3><strong id="statTotal">0</strong></article>
-            <article class="admin-card"><h3>DisponÌveis</h3><strong id="statDisponiveis">0</strong></article>
+            <article class="admin-card"><h3>Dispon√≠veis</h3><strong id="statDisponiveis">0</strong></article>
             <article class="admin-card"><h3>Reservados</h3><strong id="statReservados">0</strong></article>
             <article class="admin-card"><h3>Vendidos</h3><strong id="statVendidos">0</strong></article>
           </div>
 
           <section class="admin-card">
-            <h2>DistribuiÁ„o por combustÌvel</h2>
+            <h2>Distribui√ß√£o por combust√≠vel</h2>
             <div id="fuelChart" class="fuel-chart"></div>
           </section>
 
           <section class="admin-card">
-            <h2 id="vehicleFormTitle">Adicionar veÌculos</h2>
+            <h2 id="vehicleFormTitle">Adicionar ve√≠culo</h2>
             <form id="vehicleForm">
               <input type="hidden" name="id" />
               <div class="form-grid">
@@ -121,53 +121,53 @@
                   <input type="text" name="cor" />
                 </label>
                 <label>
-                  CombustÌvel
+                  Combust√≠vel
                   <select name="combustivel" required>
                     <option value="Gasolina">Gasolina</option>
                     <option value="Flex">Flex</option>
                     <option value="Diesel">Diesel</option>
-                    <option value="Eletrico">Eletrico</option>
+                    <option value="Eletrico">El√©trico</option>
                   </select>
                 </label>
                 <label>
                   C√¢mbio
                   <select name="cambio" required>
                     <option value="Manual">Manual</option>
-                    <option value="Automatico">Automatico</option>
+                    <option value="Automatico">Autom√°tico</option>
                   </select>
                 </label>
                 <label>
                   Status
                   <select name="status" required>
-                    <option value="disponivel">DisponÌvel</option>
+                    <option value="disponivel">Dispon√≠vel</option>
                     <option value="reservado">Reservado</option>
                     <option value="vendido">Vendido</option>
                   </select>
                 </label>
                 <label class="checkbox-label">
                   <input type="checkbox" name="destaque" />
-                  VeÌculo em destaque
+                  Ve√≠culo em destaque
                 </label>
               </div>
               <label>
-                DescriÁ„o
+                Descri√ß√£o
                 <textarea name="descricao" rows="3"></textarea>
               </label>
               <label>
-                Upload de imagens (atÈ 8, max 5MB cada)
+                Upload de imagens (at√© 8, max 5MB cada)
                 <input type="file" id="imageUploadInput" accept="image/*" multiple />
               </label>
               <div id="imagePreview" class="preview-grid"></div>
               <label>
-                URLs de imagens existentes (opcional, separadas por vÌrgula)
+                URLs de imagens existentes (opcional, separadas por v√≠rgula)
                 <textarea name="fotosExtras" rows="2"></textarea>
               </label>
               <div class="actions-row">
                 <button type="submit" class="btn btn-primary" id="saveVehicleBtn">
-                  Salvar veÌculo
+                  Salvar ve√≠culo
                 </button>
                 <button type="button" class="btn btn-ghost" id="cancelEditBtn">
-                  Cancelar ediÁ„o
+                  Cancelar edi√ß√£o
                 </button>
               </div>
               <p class="feedback" id="vehicleFormFeedback"></p>
@@ -176,12 +176,12 @@
 
           <section class="admin-card">
             <div class="list-header">
-              <h2>Gest„o de veÌculos</h2>
+              <h2>Gest√£o de ve√≠culos</h2>
               <form id="adminSearchForm" class="inline-form">
                 <input type="text" name="search" placeholder="Buscar por marca/modelo" />
                 <select name="status">
                   <option value="">Todos os status</option>
-                  <option value="disponivel">DisponÌvel</option>
+                  <option value="disponivel">Dispon√≠vel</option>
                   <option value="reservado">Reservado</option>
                   <option value="vendido">Vendido</option>
                 </select>
@@ -193,12 +193,12 @@
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>VeÌculo</th>
+                    <th>Modelo</th>
                     <th>Ano</th>
-                    <th>PreÁo</th>
+                    <th>Pre√ßo</th>
                     <th>Status</th>
                     <th>Destaque</th>
-                    <th>AÁıes</th>
+                    <th>A√ß√µes</th>
                   </tr>
                 </thead>
                 <tbody id="vehiclesTableBody">
@@ -218,7 +218,3 @@
     <script src="/js/admin.js"></script>
   </body>
 </html>
-
-
-
-

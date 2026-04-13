@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech AI — Inteligência para o Futuro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" async></script>
+
+<style>
+/* ============================================================
+  DESIGN TOKENS — ZENITH
+============================================================ */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --bg:           #050510;
+  --bg-alt:       #080814;
+  --bg-card:      rgba(255,255,255,0.04);
+  --surface:      rgba(255,255,255,0.02);
+  --border:       rgba(255,255,255,0.08);
+  --border-bright:rgba(255,255,255,0.15);
+  
+  --primary:      #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.5);
+  --secondary:    #a855f7;
+  --cyan:         #06b6d4;
+  --emerald:      #10b981;
+  
+  --text-main:    #e2e8f0;
+  --text-dim:     #94a3b8;
+  --text-bright:  #ffffff;
+
+  --font-main:    'Inter', sans-serif;
+  --font-title:   'Outfit', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --blur: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === RESET & BASE === */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* === LAYOUT UTILS === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); }
+.ds-row { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: center; }
+.ds-col { flex: 1; min-width: 320px; }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 700; color: var(--text-bright); }
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradShift 8s ease infinite;
+}
+@keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* === NAVIGATION === */
+.ds-nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(5, 5, 16, 0.7);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+  height: 72px;
+}
+.ds-nav__inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.ds-nav__logo { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+.ds-nav__subtitle { font-size: 0.65rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; display: block; margin-top: -4px; }
+.ds-nav__links { display: flex; gap: var(--space-8); align-items: center; }
+.ds-nav__links a { text-decoration: none; color: var(--text-dim); font-size: 0.9rem; font-weight: 500; transition: var(--transition); }
+.ds-nav__links a:hover, .ds-nav__links a.is-active { color: var(--primary); }
+
+/* === SECTION === */
+.ds-section { padding: var(--space-16) 0; position: relative; }
+.ds-section-id { scroll-margin-top: 100px; }
+.ds-section__header { max-width: 650px; margin-bottom: var(--space-10); }
+.ds-section__label { 
+  display: flex; align-items: center; gap: 10px; color: var(--primary); 
+  font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: var(--space-4);
+}
+.ds-section__label::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+.ds-section__title { font-size: 2.5rem; margin-bottom: var(--space-4); line-height: 1.1; }
+.ds-section__desc { color: var(--text-dim); font-size: 1.1rem; }
+.ds-divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: var(--space-16) 0; }
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0.8rem 1.6rem; border-radius: var(--radius-md);
+  font-family: var(--font-main); font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; transition: var(--transition); border: 1px solid transparent;
+  position: relative; overflow: hidden; text-decoration: none;
+}
+.btn-primary { background: var(--primary); color: white; border-color: rgba(255,255,255,0.1); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px var(--primary-glow); }
+.btn-ghost { background: transparent; color: var(--text-bright); border-color: var(--border-bright); }
+.btn-ghost:hover { background: var(--border); }
+.btn-pill { border-radius: var(--radius-full); }
+.btn-sm { padding: 0.5rem 1.2rem; font-size: 0.85rem; }
+.btn-lg { padding: 1.1rem 2.2rem; font-size: 1.1rem; }
+
+/* Especial: Beacon */
+.btn-beacon {
+  background: var(--bg-alt); color: white; border: 1px solid var(--primary);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+.btn-beacon::after {
+  content: ''; position: absolute; inset: -2px; border-radius: inherit;
+  padding: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  background-size: 200% auto; animation: rotateShimmer 3s linear infinite;
+}
+@keyframes rotateShimmer { to { background-position: 200% center; } }
+
+/* === CARDS === */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); backdrop-filter: blur(var(--blur));
+  transition: var(--transition);
+}
+.card-lift:hover { transform: translateY(-8px); border-color: var(--border-bright); background: rgba(255,255,255,0.06); }
+
+/* Card Gradiente Border */
+.card-grad-border {
+  position: relative; background: var(--bg-alt);
+}
+.card-grad-border::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(var(--angle), var(--primary), transparent 40%, transparent 60%, var(--secondary));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: rotateBorder 6s linear infinite; opacity: 0.5;
+}
+@keyframes rotateBorder { to { --angle: 360deg; } }
+
+/* Feature Card */
+.feature-card { padding: var(--space-8); height: 100%; display: flex; flex-direction: column; gap: var(--space-4); }
+.feature-card__icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.1); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+.feature-card__title { font-size: 1.25rem; }
+.feature-card__desc { color: var(--text-dim); font-size: 0.95rem; }
+
+/* Stat Card */
+.stat-card { text-align: center; padding: var(--space-6); }
+.stat-card__val { font-size: 2.5rem; font-weight: 800; font-family: var(--font-title); margin-bottom: 4px; }
+.stat-card__label { color: var(--text-dim); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+
+/* === TERMINAL === */
+.terminal {
+  background: #0d0d1a; border-radius: 12px; border: 1px solid var(--border-bright);
+  overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.terminal__bar {
+  background: #1a1a2e; padding: 10px 15px; display: flex; align-items: center; gap: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.terminal__dots { display: flex; gap: 6px; }
+.terminal__dots span { width: 10px; height: 10px; border-radius: 50%; }
+.terminal__title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); }
+.terminal__body { padding: 20px; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.7; color: #a5b4fc; }
+.t-prompt { color: var(--emerald); }
+.t-cmd { color: var(--text-bright); }
+.t-flag { color: var(--secondary); }
+.t-success { color: var(--emerald); }
+.t-dim { color: #475569; }
+.t-cursor { width: 8px; height: 16px; background: var(--primary); display: inline-block; vertical-align: middle; animation: blink 1s step-end infinite; margin-left: 4px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* === PIPELINE FLOW === */
+.pipeline-flow { display: flex; justify-content: space-between; position: relative; gap: var(--space-4); }
+.pipeline-line {
+  position: absolute; top: 45px; left: 5%; right: 5%; height: 2px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--cyan) 100%);
+  opacity: 0.2; z-index: 1;
+}
+.pipeline-step { flex: 1; text-align: center; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.pipeline-node {
+  width: 90px; height: 90px; border-radius: 50%; background: var(--bg-alt);
+  border: 2px solid var(--border-bright); display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: var(--text-bright); margin-bottom: var(--space-4);
+  transition: var(--transition); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+}
+.pipeline-step:hover .pipeline-node { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+.pipeline-tag { font-size: 0.65rem; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; color: var(--text-dim); }
+.pipeline-step__title { font-size: 1.1rem; margin-bottom: 4px; }
+.pipeline-step__desc { font-size: 0.85rem; color: var(--text-dim); max-width: 180px; }
+
+/* === FORMS === */
+.ds-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-dim); margin-bottom: 8px; }
+.ds-input-wrap { position: relative; }
+.ds-input {
+  width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 16px; padding-left: 44px;
+  color: var(--text-bright); font-family: var(--font-main); transition: var(--transition);
+}
+.ds-input:focus { outline: none; border-color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+.input-icon { position: absolute; left: 16px; top: 40px; color: var(--text-dim); font-size: 1.2rem; }
+.ds-select {
+  width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 16px; color: var(--text-bright);
+  appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+
+/* Toggle Group (Radios) */
+.ds-toggle-group { display: flex; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 4px; border-radius: var(--radius-md); }
+.ds-radio {
+  flex: 1; text-align: center; padding: 8px; font-size: 0.85rem; cursor: pointer;
+  border-radius: calc(var(--radius-md) - 4px); color: var(--text-dim); transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.ds-radio.is-active { background: var(--primary); color: white; }
+
+/* === QUOTE === */
+.quote-card { border-left: 3px solid var(--primary); padding: var(--space-4) var(--space-8); background: linear-gradient(90deg, rgba(99,102,241,0.05), transparent); }
+.quote-card__text { font-style: italic; font-size: 1.2rem; color: var(--text-bright); margin-bottom: var(--space-4); }
+.quote-card__author { display: flex; align-items: center; gap: 12px; }
+.quote-card__avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.quote-card__name { font-weight: 600; font-size: 0.95rem; }
+.quote-card__role { font-size: 0.8rem; color: var(--text-dim); }
+
+/* === CURSOR === */
+#cursor-glow {
+  position: fixed; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  pointer-events: none; transform: translate(-50%, -50%); z-index: -1; transition: width 0.3s, height 0.3s;
+}
+
+/* === REVEAL ANIMATION === */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Badge */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; font-size: 0.75rem; font-weight: 600; border-radius: 100px; border: 1px solid transparent; }
+.badge-cyan { background: rgba(6, 182, 212, 0.1); color: var(--cyan); border-color: rgba(6, 182, 212, 0.2); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.5; } 100% { transform: scale(0.9); opacity: 1; } }
+
+</style>
+</head>
+<body>
+
+<div id="cursor-glow"></div>
+
+<nav class="ds-nav">
+  <div class="container ds-nav__inner">
+    <div class="ds-nav__logo">
+      <div>NEXUSTECH <span class="ds-nav__subtitle">AI SOLUTIONS</span></div>
+    </div>
+    <div class="ds-nav__links">
+      <a href="#inicio" class="is-active">Início</a>
+      <a href="#features">Recursos</a>
+      <a href="#pipeline">Arquitetura</a>
+      <a href="#contato">Contato</a>
+      <button class="btn btn-primary btn-pill btn-sm">Agendar Demo</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  
+  <section id="inicio" class="ds-section ds-section-id" style="padding-top: 140px;">
+    <div class="ds-section__header" style="text-align: center; display: flex; flex-direction: column; align-items: center; margin-left: auto; margin-right: auto;">
+      <span class="badge badge-cyan" style="margin-bottom: var(--space-4);">
+        <span class="badge-dot"></span> Nexus Core V2.0 Lançado
+      </span>
+      <h1 class="ds-section__title" style="font-size: clamp(2.5rem, 6vw, 4.5rem); max-width: 900px; margin-top: var(--space-4);">
+        O Futuro da <br> <span class="text-gradient">Inteligência Artificial</span> Corporativa.
+      </h1>
+      <p class="ds-section__desc" style="margin: var(--space-6) auto; font-size: 1.2rem; max-width: 650px;">
+        Sistemas autônomos que transformam dados complexos em decisões estratégicas, escalando a inteligência da sua empresa em tempo real.
+      </p>
+      
+      <div style="display: flex; gap: var(--space-4); justify-content: center; margin-top: var(--space-6);">
+        <a href="#features" class="btn btn-beacon btn-lg">
+          Explorar Plataforma
+        </a>
+        <button class="btn btn-ghost btn-lg">
+          Documentação API
+        </button>
+      </div>
+    </div>
+    
+    <div class="terminal reveal" style="max-width: 800px; margin: 0 auto; margin-top: var(--space-12);">
+      <div class="terminal__bar">
+        <div class="terminal__dots">
+          <span style="background: #ef4444;"></span>
+          <span style="background: #eab308;"></span>
+          <span style="background: #22c55e;"></span>
+        </div>
+        <div class="terminal__title">nexustech-deploy.sh</div>
+      </div>
+      <div class="terminal__body">
+        <div><span class="t-prompt">~</span> <span class="t-cmd">nexus-cli</span> <span class="t-flag">init</span> --project="enterprise"</div>
+        <div class="t-dim">[+] Inicializando ambiente de Machine Learning...</div>
+        <div><span class="t-success">✔ Modelos neurais carregados com sucesso. (0.42s)</span></div>
+        <div><span class="t-dim">[+] A ligar ao cluster de GPU remoto...</span></div>
+        <div><span class="t-prompt">~</span> <span class="t-cmd">nexus-cli</span> <span class="t-flag">start</span><span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section reveal" style="padding-top: 0;">
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-card__val text-gradient">99.9%</div>
+        <div class="stat-card__label">Uptime Garantido</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__val text-gradient">+150</div>
+        <div class="stat-card__label">Empresas Globais</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__val text-gradient">10x</div>
+        <div class="stat-card__label">Retorno (ROI) Médio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__val text-gradient">24/7</div>
+        <div class="stat-card__label">Suporte Dedicado</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ds-divider">
+
+  <section id="features" class="ds-section ds-section-id">
+    <div class="ds-section__header reveal">
+      <div class="ds-section__label">Soluções Deep Tech</div>
+      <h2 class="ds-section__title">As Nossas Capacidades</h2>
+      <p class="ds-section__desc">Combinamos machine learning de ponta com infraestrutura na nuvem escalável para resolver os problemas mais complexos da atualidade.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card card card-lift reveal">
+        <div class="feature-card__icon">
+          <iconify-icon icon="ph:brain-light"></iconify-icon>
+        </div>
+        <h3 class="feature-card__title">Redes Neurais Profundas</h3>
+        <p class="feature-card__desc">Sistemas algorítmicos que aprendem e se adaptam continuamente baseados no fluxo de dados da sua empresa.</p>
+      </div>
+      <div class="feature-card card card-lift reveal" style="transition-delay: 0.1s;">
+        <div class="feature-card__icon">
+          <iconify-icon icon="ph:chart-line-up-light"></iconify-icon>
+        </div>
+        <h3 class="feature-card__title">Análise Preditiva</h3>
+        <p class="feature-card__desc">Antecipe tendências de mercado e comportamento do consumidor com precisão milimétrica e modelos personalizados.</p>
+      </div>
+      <div class="feature-card card card-lift reveal" style="transition-delay: 0.2s;">
+        <div class="feature-card__icon">
+          <iconify-icon icon="ph:shield-check-light"></iconify-icon>
+        </div>
+        <h3 class="feature-card__title">Segurança Criptográfica</h3>
+        <p class="feature-card__desc">Os seus dados protegidos por padrão. Usamos criptografia de nível militar em todo o pipeline de treino da IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="ds-section ds-section-id">
+    <div class="ds-section__header reveal" style="text-align: center; margin: 0 auto var(--space-12) auto;">
+      <div class="ds-section__label" style="justify-content: center;">Arquitetura</div>
+      <h2 class="ds-section__title">Como a IA Funciona</h2>
+    </div>
+    <div class="pipeline-flow reveal" style="margin-top: var(--space-8);">
+      <div class="pipeline-line"></div>
+      <div class="pipeline-step">
+        <div class="pipeline-tag">Etapa 1</div>
+        <div class="pipeline-node"><iconify-icon icon="ph:database-light"></iconify-icon></div>
+        <h4 class="pipeline-step__title">Ingestão</h4>
+        <p class="pipeline-step__desc">Ligamos todos os seus data lakes de forma segura.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-tag">Etapa 2</div>
+        <div class="pipeline-node"><iconify-icon icon="ph:cpu-light"></iconify-icon></div>
+        <h4 class="pipeline-step__title">Processamento</h4>
+        <p class="pipeline-step__desc">Limpeza e normalização de mil milhões de linhas.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-tag">Etapa 3</div>
+        <div class="pipeline-node"><iconify-icon icon="ph:robot-light"></iconify-icon></div>
+        <h4 class="pipeline-step__title">Modelação</h4>
+        <p class="pipeline-step__desc">Treino avançado do modelo neural focado.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-tag">Etapa 4</div>
+        <div class="pipeline-node"><iconify-icon icon="ph:rocket-launch-light"></iconify-icon></div>
+        <h4 class="pipeline-step__title">Deploy</h4>
+        <p class="pipeline-step__desc">A sua própria API de IA em ambiente de produção.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ds-divider">
+
+  <section id="contato" class="ds-section ds-section-id">
+    <div class="ds-row">
+      <div class="ds-col reveal">
+        <div class="ds-section__label">Acesso Antecipado</div>
+        <h2 class="ds-section__title">Pronto para transformar a sua empresa?</h2>
+        <p class="ds-section__desc">Preencha o formulário e um dos nossos engenheiros de Machine Learning entrará em contacto em menos de 24 horas.</p>
+        
+        <div style="margin-top: var(--space-10);">
+          <div class="quote-card">
+            <p class="quote-card__text">"A NexusTech revolucionou a forma como entendemos os nossos clientes. A precisão do algoritmo é surreal e a configuração levou apenas alguns dias."</p>
+            <div class="quote-card__author">
+              <div class="quote-card__avatar">S</div>
+              <div>
+                <div class="quote-card__name">Sarah Connor</div>
+                <div class="quote-card__role">CTO, Cyber Dynamics</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-col reveal">
+        <div class="card card-grad-border" style="padding: var(--space-8);">
+          <form style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div class="ds-input-wrap">
+              <label class="ds-label">Nome Completo</label>
+              <div class="ds-input-icon-wrap">
+                <iconify-icon icon="ph:user" class="input-icon"></iconify-icon>
+                <input type="text" class="ds-input" placeholder="João da Silva">
+              </div>
+            </div>
+            
+            <div class="ds-input-wrap">
+              <label class="ds-label">E-mail Corporativo</label>
+              <div class="ds-input-icon-wrap">
+                <iconify-icon icon="ph:envelope" class="input-icon"></iconify-icon>
+                <input type="email" class="ds-input" placeholder="joao@suaempresa.com">
+              </div>
+            </div>
+            
+            <div class="ds-input-wrap">
+              <label class="ds-label">Qual é o seu objetivo principal?</label>
+              <select class="ds-select">
+                <option>Análise Preditiva e Dados</option>
+                <option>Automação de Processos (RPA)</option>
+                <option>Visão Computacional</option>
+                <option>Chatbots e LLMs</option>
+              </select>
+            </div>
+            
+            <div class="ds-input-wrap" style="margin-top: var(--space-2);">
+              <label class="ds-label">Dimensão da Empresa</label>
+              <div class="ds-toggle-group">
+                <div class="ds-radio is-active"><iconify-icon icon="ph:buildings"></iconify-icon> 1-50</div>
+                <div class="ds-radio"><iconify-icon icon="ph:buildings"></iconify-icon> 50-200</div>
+                <div class="ds-radio"><iconify-icon icon="ph:buildings"></iconify-icon> 200+</div>
+              </div>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-lg" style="margin-top: var(--space-4); justify-content: center;">
+              Solicitar Acesso
+              <iconify-icon icon="ph:arrow-right"></iconify-icon>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer style="padding: var(--space-12) 0; border-top: 1px solid var(--border); margin-top: var(--space-16); text-align: center; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 NexusTech AI. Todos os direitos reservados. Construído com Zenith Design System.</p>
+  </footer>
+
+</div>
+
+<script>
+// === CURSOR GLOW ===
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// === REVEAL ON SCROLL ===
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('active');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// === DS-RADIO TOGGLE ===
+document.querySelectorAll('.ds-radio').forEach(r => {
+  r.addEventListener('click', () => {
+    const group = r.closest('.ds-toggle-group');
+    group.querySelectorAll('.ds-radio').forEach(x => x.classList.remove('is-active'));
+    r.classList.add('is-active');
+  });
+});
+
+// === NAV SMOOTH SCROLL HIGHLIGHT ===
+const navLinks = document.querySelectorAll('.ds-nav__links a');
+const sections = document.querySelectorAll('.ds-section-id');
+const sectionObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => sectionObs.observe(s));
+</script>
+
+</body>
+</html>

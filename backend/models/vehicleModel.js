@@ -61,6 +61,11 @@ function buildFilters(filters = {}) {
     params.push(`%${filters.modelo}%`);
   }
 
+  if (filters.cor) {
+    where.push("LOWER(cor) LIKE ?");
+    params.push(`%${String(filters.cor).toLowerCase()}%`);
+  }
+
   if (filters.combustivel) {
     where.push("combustivel = ?");
     params.push(filters.combustivel);
@@ -83,6 +88,7 @@ function buildFilters(filters = {}) {
 
   const minPreco = toNumber(filters.precoMin, NaN);
   const maxPreco = toNumber(filters.precoMax, NaN);
+  const ano = toNumber(filters.ano, NaN);
   const anoMin = toNumber(filters.anoMin, NaN);
   const anoMax = toNumber(filters.anoMax, NaN);
   const kmMax = toNumber(filters.kmMax, NaN);
@@ -95,6 +101,11 @@ function buildFilters(filters = {}) {
   if (!Number.isNaN(maxPreco)) {
     where.push("preco <= ?");
     params.push(maxPreco);
+  }
+
+  if (!Number.isNaN(ano)) {
+    where.push("ano = ?");
+    params.push(Math.trunc(ano));
   }
 
   if (!Number.isNaN(anoMin)) {

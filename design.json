@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "name": "Atlantic Multimarcas Design System",
+    "version": "1.0.0",
+    "locale": "pt-BR",
+    "platform": "web",
+    "stack": ["react", "shadcn/ui", "tailwindcss"],
+    "goal": "Premium monochrome automotive landing page with strong conversion hierarchy"
+  },
+  "brand": {
+    "name": "Atlantic Multimarcas",
+    "slogan": "Ha mais de 10 anos realizando sonhos sobre rodas com seminovos de qualidade",
+    "personality": ["premium", "confiavel", "objetivo", "moderno", "humano"],
+    "tone": "direto, claro, sem exageros publicitarios"
+  },
+  "designPrinciples": [
+    "Monochrome first: preto, branco, prata e grafite",
+    "Hierarquia forte por contraste, escala tipografica e espacamento",
+    "Visual cinematografico para fotos de carros",
+    "Microinteracoes discretas e funcionais",
+    "Mobile-first com adaptacao elegante para desktop",
+    "Evitar aparencia generica de template"
+  ],
+  "colors": {
+    "tokens": {
+      "bg.base": "#050505",
+      "bg.surface": "#101010",
+      "bg.elevated": "#1A1A1A",
+      "bg.light": "#F3F3F3",
+      "text.primary": "#F5F5F5",
+      "text.secondary": "#CFCFCF",
+      "text.muted": "#9E9E9E",
+      "text.dark": "#0B0B0B",
+      "border.soft": "rgba(255,255,255,0.14)",
+      "border.strong": "rgba(255,255,255,0.28)",
+      "accent.metal.100": "#F0F0F0",
+      "accent.metal.300": "#B5B5B5",
+      "accent.metal.500": "#7A7A7A",
+      "state.success": "#D9D9D9",
+      "state.error": "#AFAFAF"
+    },
+    "gradients": {
+      "hero": "linear-gradient(140deg, #FFFFFF 0%, #EAEAEA 45%, #D1D1D1 100%)",
+      "dark": "linear-gradient(160deg, #060606 0%, #121212 55%, #1C1C1C 100%)",
+      "metal": "linear-gradient(125deg, #F3F3F3 0%, #B7B7B7 52%, #6A6A6A 100%)",
+      "softTexture": "radial-gradient(circle at 12% -10%, rgba(255,255,255,0.20), transparent 34%), radial-gradient(circle at 90% 0%, rgba(255,255,255,0.12), transparent 28%)"
+    },
+    "rules": [
+      "Nao usar laranja/roxo/azul vibrante como destaque",
+      "Destaques visuais devem usar variacoes de prata e cinza",
+      "Evitar fundos chapados sem profundidade"
+    ]
+  },
+  "typography": {
+    "families": {
+      "display": "Syne",
+      "body": "Work Sans"
+    },
+    "scale": {
+      "h1": "clamp(2rem, 5vw, 4rem)",
+      "h2": "clamp(1.5rem, 3vw, 2.6rem)",
+      "h3": "clamp(1.125rem, 2vw, 1.4rem)",
+      "body": "1rem",
+      "small": "0.875rem"
+    },
+    "weights": {
+      "display": [600, 700, 800],
+      "body": [400, 500, 600, 700]
+    },
+    "lineHeights": {
+      "heading": 1.1,
+      "body": 1.6
+    }
+  },
+  "spacing": {
+    "unit": 4,
+    "scale": [4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "sectionPadding": {
+      "mobileY": 56,
+      "desktopY": 96
+    },
+    "maxWidth": 1280,
+    "containerPadding": {
+      "mobileX": 16,
+      "desktopX": 32
+    }
+  },
+  "layout": {
+    "grid": {
+      "mobile": 4,
+      "tablet": 8,
+      "desktop": 12
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280
+    },
+    "sectionPatterns": {
+      "hero": "6/6 columns desktop, stack on mobile",
+      "features": "3 cards desktop, 1 card mobile",
+      "trust": "5/7 columns desktop, stack on mobile",
+      "cta": "single column, constrained width"
+    }
+  },
+  "radius": {
+    "xs": 4,
+    "sm": 8,
+    "md": 14,
+    "lg": 22,
+    "pill": 999
+  },
+  "shadow": {
+    "soft": "0 16px 42px rgba(0,0,0,0.26)",
+    "strong": "0 22px 58px rgba(0,0,0,0.42)"
+  },
+  "motion": {
+    "durationsMs": {
+      "fast": 150,
+      "base": 220,
+      "emphasis": 280
+    },
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "rules": [
+      "Animar somente elementos interativos",
+      "Sem animacoes de entrada em massa",
+      "Respeitar prefers-reduced-motion"
+    ]
+  },
+  "components": {
+    "navbar": {
+      "style": "sticky, dark translucent, subtle blur",
+      "height": { "mobile": 72, "desktop": 84 },
+      "linkInteraction": "underline reveal + color emphasis",
+      "cta": "metal gradient filled button"
+    },
+    "button": {
+      "shape": "slightly angular premium",
+      "primary": {
+        "bg": "metal gradient",
+        "text": "dark",
+        "border": "strong"
+      },
+      "secondary": {
+        "bg": "transparent dark",
+        "text": "light",
+        "border": "soft"
+      },
+      "interaction": {
+        "hover": "translateY(-2px) + brightness +2%",
+        "active": "translateY(0)",
+        "focus": "visible ring with high contrast"
+      }
+    },
+    "card": {
+      "bg": "dark elevated gradient",
+      "border": "soft",
+      "radius": "md",
+      "hover": "border stronger + subtle lift",
+      "iconStyle": "lucide, monochrome, consistent stroke"
+    },
+    "chatBlock": {
+      "style": "assistant-like panel, dark, minimal",
+      "inputPlaceholder": "Pergunte sobre financiamento, troca ou veiculo ideal",
+      "chips": {
+        "default": "dark chip + silver border",
+        "hover": "lift + brighter border"
+      }
+    },
+    "form": {
+      "labels": "always visible, medium weight",
+      "inputs": "dark bg, silver borders",
+      "focus": "white ring",
+      "feedback": {
+        "success": "neutral light",
+        "error": "neutral gray"
+      }
+    },
+    "footer": {
+      "bg": "near-black + soft metallic top gradient",
+      "linkHover": "muted to bright",
+      "layout": "3 columns desktop, stacked mobile"
+    }
+  },
+  "imagery": {
+    "style": "cinematic automotive photography",
+    "subjects": ["sedans", "SUVs", "showroom", "detail shots"],
+    "treatment": ["grayscale", "contrast +8%", "subtle grain"],
+    "overlay": "dark-to-transparent gradient for text legibility",
+    "avoid": ["neon", "cartoon", "oversaturated color grading"]
+  },
+  "content": {
+    "headlines": "benefit-first, concrete",
+    "body": "short, useful, human",
+    "cta": [
+      "Ver estoque agora",
+      "Falar com especialista",
+      "Agendar atendimento"
+    ]
+  },
+  "accessibility": {
+    "contrast": "WCAG AA minimum",
+    "focusVisible": true,
+    "touchTargetMin": 44,
+    "semantics": ["landmarks", "proper heading order", "aria labels where needed"]
+  },
+  "antiPatterns": [
+    "No generic SaaS blue/purple gradients",
+    "No repetitive white cards on light gray",
+    "No excessive border-radius everywhere",
+    "No decorative motion without purpose",
+    "No mixed icon styles"
+  ]
+}

@@ -11,18 +11,26 @@ async function create(req, res, next) {
       veiculo_id: toNumber(req.body.veiculo_id, 0) || null
     };
 
-    if (!payload.nome || !payload.email || !payload.mensagem) {
+    if (!payload.nome || (!payload.email && !payload.telefone)) {
       return res.status(400).json({
         success: false,
-        message: "Nome, email e mensagem são obrigatórios."
+        message: "Informe pelo menos nome e um contato (email ou telefone)."
       });
     }
 
+    if (!payload.email) {
+      payload.email = `lead-${Date.now()}@atlantic.local`;
+    }
+
+    if (!payload.mensagem) {
+      payload.mensagem = "Lead enviado pelo formulario rapido (sem mensagem adicional).";
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(payload.email)) {
+    if (!emailRegex.test(payload.email) && !payload.email.endsWith("@atlantic.local")) {
       return res.status(400).json({
         success: false,
-        message: "Informe um email válido."
+        message: "Informe um email valido."
       });
     }
 

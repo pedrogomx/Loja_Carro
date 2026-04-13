@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estoque | Atlantic Multimarcas</title>
+  <meta name="description" content="Confira o estoque atualizado de seminovos da Atlantic Multimarcas em Aracaju." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#080805',
+            card: '#11110d',
+            foreground: '#ffffff',
+            muted: 'rgba(255,255,255,0.64)',
+            border: 'rgba(255,255,255,0.10)',
+            accent: '#d6ff3f'
+          },
+          fontFamily: {
+            sans: ['Figtree', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #080805;
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground">
+  <header class="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3">
+    <div class="max-w-[1440px] mx-auto rounded-full border border-white/10 bg-black/45 backdrop-blur-md">
+      <div class="flex items-center justify-between px-4 md:px-6 py-3">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-accent text-black text-xs font-semibold flex items-center justify-center">AM</div>
+          <div>
+            <p class="text-sm md:text-base font-medium tracking-tight">Atlantic Multimarcas</p>
+            <p class="text-[11px] text-white/55">Seminovos de qualidade</p>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm text-white/80">
+          <a href="/" class="hover:text-white transition-colors">Início</a>
+          <a href="/estoque" class="text-accent">Estoque</a>
+          <a href="/#sobre" class="hover:text-white transition-colors">Sobre</a>
+          <a href="/#contato" class="hover:text-white transition-colors">Contato</a>
+        </nav>
+
+        <a href="https://wa.me/message/QSEGW3XPRFXXP1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-accent text-black px-4 py-2 text-sm font-medium hover:brightness-105 transition">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 sm:px-6 md:px-12 pt-28 pb-12 max-w-[1440px] mx-auto">
+    <section class="mb-8 md:mb-10">
+      <p class="text-accent text-xs uppercase tracking-[0.18em]">Atlantic Selection</p>
+      <h1 class="mt-3 text-3xl md:text-5xl font-medium tracking-tight">Estoque de seminovos</h1>
+      <p class="mt-4 text-white/70 max-w-3xl">
+        Veja os veículos disponíveis, compare os detalhes e fale com nosso atendimento para reservar ou negociar.
+      </p>
+    </section>
+
+    <section class="glass rounded-3xl p-4 md:p-6 mb-6 md:mb-8">
+      <div class="grid gap-3 md:gap-4 md:grid-cols-[1fr_auto_auto]">
+        <label class="flex flex-col gap-2">
+          <span class="text-xs uppercase tracking-[0.14em] text-white/55">Buscar marca ou modelo</span>
+          <input id="searchInput" type="text" placeholder="Ex: Corolla, Compass, HR-V" class="h-12 rounded-2xl border border-white/10 bg-black/35 px-4 text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-accent/50" />
+        </label>
+
+        <label class="flex flex-col gap-2 min-w-[220px]">
+          <span class="text-xs uppercase tracking-[0.14em] text-white/55">Ordenar por</span>
+          <select id="orderSelect" class="h-12 rounded-2xl border border-white/10 bg-black/35 px-4 text-white focus:outline-none focus:ring-2 focus:ring-accent/50">
+            <option value="recentes">Mais recentes</option>
+            <option value="preco_menor">Menor preço</option>
+            <option value="preco_maior">Maior preço</option>
+            <option value="menor_km">Menor KM</option>
+          </select>
+        </label>
+
+        <button id="refreshBtn" class="h-12 self-end rounded-2xl bg-accent px-6 text-black font-medium hover:brightness-105 transition">Atualizar</button>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-between gap-4 mb-6">
+      <p id="resultText" class="text-sm text-white/75">Carregando estoque...</p>
+      <p id="availableText" class="text-sm text-accent"></p>
+    </section>
+
+    <section id="loadingState" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+      <div class="h-[31rem] sm:h-[34rem] rounded-[1.5rem] md:rounded-[2rem] bg-white/5 animate-pulse"></div>
+      <div class="h-[31rem] sm:h-[34rem] rounded-[1.5rem] md:rounded-[2rem] bg-white/5 animate-pulse"></div>
+      <div class="h-[31rem] sm:h-[34rem] rounded-[1.5rem] md:rounded-[2rem] bg-white/5 animate-pulse"></div>
+    </section>
+
+    <section id="errorState" class="hidden glass rounded-3xl p-6 text-center">
+      <p class="text-white/80">Não foi possível carregar o estoque agora.</p>
+      <button id="retryBtn" class="mt-4 rounded-full bg-accent px-5 py-2 text-black font-medium">Tentar novamente</button>
+    </section>
+
+    <section id="emptyState" class="hidden glass rounded-3xl p-6 text-center">
+      <p class="text-white/85">Nenhum veículo encontrado para esse filtro.</p>
+      <p class="mt-2 text-sm text-white/60">Ajuste a busca ou chame no WhatsApp para suporte.</p>
+    </section>
+
+    <section id="grid" class="hidden grid md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6"></section>
+
+    <section id="pagination" class="hidden mt-8 flex items-center justify-center gap-3">
+      <button id="prevBtn" class="h-11 rounded-full border border-white/15 px-5 text-sm hover:bg-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed">Anterior</button>
+      <p id="pageText" class="text-sm text-white/70"></p>
+      <button id="nextBtn" class="h-11 rounded-full border border-white/15 px-5 text-sm hover:bg-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed">Próximo</button>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP = 'https://wa.me/message/QSEGW3XPRFXXP1';
+    const state = {
+      page: 1,
+      limit: 12,
+      search: '',
+      ordenar: 'recentes',
+      lastPagination: null
+    };
+
+    const el = {
+      searchInput: document.getElementById('searchInput'),
+      orderSelect: document.getElementById('orderSelect'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      resultText: document.getElementById('resultText'),
+      availableText: document.getElementById('availableText'),
+      loadingState: document.getElementById('loadingState'),
+      errorState: document.getElementById('errorState'),
+      emptyState: document.getElementById('emptyState'),
+      grid: document.getElementById('grid'),
+      pagination: document.getElementById('pagination'),
+      pageText: document.getElementById('pageText'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      retryBtn: document.getElementById('retryBtn')
+    };
+
+    function brl(value) {
+      return Number(value || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function toggleStates(mode) {
+      el.loadingState.classList.toggle('hidden', mode !== 'loading');
+      el.errorState.classList.toggle('hidden', mode !== 'error');
+      el.emptyState.classList.toggle('hidden', mode !== 'empty');
+      el.grid.classList.toggle('hidden', mode !== 'grid');
+      el.pagination.classList.toggle('hidden', mode !== 'grid');
+    }
+
+        function cardTemplate(vehicle) {
+      const image = Array.isArray(vehicle.fotos) && vehicle.fotos.length > 0
+        ? vehicle.fotos[0]
+        : '';
+
+      const whatsText = encodeURIComponent(`Olá! Tenho interesse no ${vehicle.marca} ${vehicle.modelo} (${vehicle.ano}) - código ${vehicle.id}.`);
+      const statusRaw = String(vehicle.status || '').toLowerCase();
+      const statusLabel = statusRaw === 'disponivel'
+        ? 'Disponível'
+        : statusRaw === 'reservado'
+          ? 'Reservado'
+          : statusRaw === 'vendido'
+            ? 'Vendido'
+            : (vehicle.status || 'Indefinido');
+      const statusClass = statusRaw === 'disponivel'
+        ? 'text-accent border-accent/40 bg-accent/10'
+        : statusRaw === 'reservado'
+          ? 'text-amber-100 border-amber-300/35 bg-amber-400/10'
+          : 'text-rose-100 border-rose-300/35 bg-rose-500/10';
+      const km = Number(vehicle.quilometragem || 0).toLocaleString('pt-BR');
+
+      return `
+        <article
+          class="w-full h-[31rem] sm:h-[34rem] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden group border border-white/10 bg-card shadow-[0_24px_70px_rgba(0,0,0,0.42)] cursor-pointer"
+          data-detail="/veiculo/${vehicle.id}"
+          tabindex="0"
+          role="link"
+          aria-label="Ver detalhes de ${vehicle.marca || ''} ${vehicle.modelo || ''}"
+        >
+          <div class="absolute inset-0 bg-black/45">
+            ${image
+              ? `<img src="${image}" alt="${vehicle.marca} ${vehicle.modelo}" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" />`
+              : `<div class="absolute inset-0 bg-gradient-to-br from-white/10 via-black/35 to-black"></div>
+                 <div class="absolute inset-0 flex items-center justify-center text-white/35 text-sm uppercase tracking-[0.12em]">Sem foto cadastrada</div>`}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"></div>
+
+          <div class="absolute top-5 left-5 z-10">
+            <span class="rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.16em] border ${statusClass}">
+              ${statusLabel}
+            </span>
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 z-10 flex flex-col">
+            <p class="text-xs uppercase tracking-[0.16em] text-white/50">${vehicle.marca || '-'}</p>
+            <h3 class="mt-2 text-2xl md:text-3xl font-medium tracking-tight">${vehicle.modelo || '-'}</h3>
+
+            <div class="mt-4 rounded-[1.25rem] md:rounded-[1.5rem] p-4 border border-white/10 bg-black/35 backdrop-blur-[14px]">
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <span class="text-xs text-white/60 font-light">Valor sugerido</span>
+                <span class="text-lg md:text-xl font-medium tracking-tight text-accent">${brl(vehicle.preco)}</span>
+              </div>
+
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-white/80">
+                <p><span class="text-white/45">Ano:</span> ${vehicle.ano || '-'}</p>
+                <p><span class="text-white/45">KM:</span> ${km}</p>
+                <p><span class="text-white/45">Comb.:</span> ${vehicle.combustivel || '-'}</p>
+                <p><span class="text-white/45">Câmbio:</span> ${vehicle.cambio || '-'}</p>
+              </div>
+
+              <a href="${WHATSAPP}?text=${whatsText}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex w-full items-center justify-between rounded-full border border-white/12 bg-white/5 px-4 py-3 text-sm font-light hover:bg-white/10 transition-colors">
+                <span>Tenho interesse</span>
+                <span class="h-7 w-7 rounded-full border border-white/20 flex items-center justify-center text-base leading-none">›</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function loadVehicles() {
+      toggleStates('loading');
+      el.resultText.textContent = 'Carregando estoque...';
+
+      const params = new URLSearchParams({
+        status: 'disponivel',
+        page: String(state.page),
+        limit: String(state.limit),
+        ordenar: state.ordenar
+      });
+
+      if (state.search.trim()) {
+        params.set('search', state.search.trim());
+      }
+
+      try {
+        const candidates = [
+          `/api/vehicles?${params.toString()}`,
+          `/api/index?resource=vehicles&${params.toString()}`
+        ];
+
+        let data = null;
+        let loaded = false;
+
+        for (const url of candidates) {
+          try {
+            const response = await fetch(url);
+            const json = await response.json();
+            if (response.ok && json.success) {
+              data = json;
+              loaded = true;
+              break;
+            }
+          } catch (_) {
+            // tenta próximo endpoint
+          }
+        }
+
+        if (!loaded || !data) {
+          throw new Error('Falha ao carregar.');
+        }
+
+        const vehicles = Array.isArray(data.vehicles) ? data.vehicles : [];
+        state.lastPagination = data.pagination || null;
+
+        el.availableText.textContent = `Disponíveis: ${data.availableCount || 0}`;
+        el.resultText.textContent = `${vehicles.length} veículo(s) nesta página`;
+
+        if (vehicles.length === 0) {
+          toggleStates('empty');
+          return;
+        }
+
+        el.grid.innerHTML = vehicles.map(cardTemplate).join('');
+        toggleStates('grid');
+
+        const pagination = data.pagination || { page: 1, totalPages: 1, total: vehicles.length };
+        el.pageText.textContent = `Página ${pagination.page} de ${pagination.totalPages} • Total ${pagination.total}`;
+        el.prevBtn.disabled = pagination.page <= 1;
+        el.nextBtn.disabled = pagination.page >= pagination.totalPages;
+      } catch (error) {
+        toggleStates('error');
+      }
+    }
+
+    let searchTimer = null;
+    el.searchInput.addEventListener('input', (event) => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        state.search = event.target.value;
+        state.page = 1;
+        loadVehicles();
+      }, 300);
+    });
+
+    el.orderSelect.addEventListener('change', (event) => {
+      state.ordenar = event.target.value;
+      state.page = 1;
+      loadVehicles();
+    });
+
+    el.refreshBtn.addEventListener('click', () => {
+      loadVehicles();
+    });
+
+    el.retryBtn.addEventListener('click', () => {
+      loadVehicles();
+    });
+
+    el.prevBtn.addEventListener('click', () => {
+      if (!state.lastPagination || state.lastPagination.page <= 1) return;
+      state.page -= 1;
+      loadVehicles();
+    });
+
+    el.nextBtn.addEventListener('click', () => {
+      if (!state.lastPagination || state.lastPagination.page >= state.lastPagination.totalPages) return;
+      state.page += 1;
+      loadVehicles();
+    });
+
+    el.grid.addEventListener('click', (event) => {
+      const card = event.target.closest('article[data-detail]');
+      if (!card) return;
+      if (event.target.closest('a, button, input, select, textarea, label')) return;
+      const url = card.getAttribute('data-detail');
+      if (url) window.location.href = url;
+    });
+
+    el.grid.addEventListener('keydown', (event) => {
+      const card = event.target.closest('article[data-detail]');
+      if (!card) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      const url = card.getAttribute('data-detail');
+      if (url) window.location.href = url;
+    });
+
+    loadVehicles();
+  </script>
+
+<script>
+(function () {
+  if (document.getElementById('admin-direct-btn')) return;
+  var a = document.createElement('a');
+  a.id = 'admin-direct-btn';
+  a.href = '/painel';
+  a.textContent = 'Painel Admin';
+  a.setAttribute('aria-label', 'Abrir painel administrativo');
+  a.style.cssText = 'position:fixed;right:16px;bottom:82px;z-index:2147483647;background:#d6ff3f;color:#000;padding:12px 16px;border-radius:9999px;font:600 14px Figtree,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);text-decoration:none';
+  document.body.appendChild(a);
+})();
+</script>
+</body>
+</html>
